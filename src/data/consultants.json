@@ -1,0 +1,3962 @@
+[
+  {
+    "HUB": "",
+    "firm": "360 Engineering, Inc.",
+    "contact": "Denise Dihle",
+    "email": "",
+    "service": "Mechanical",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Abadi Architecture and Accessibility (HUB)",
+    "contact": "Marcela Rhoads",
+    "email": "marhoads@abadiaccess.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Able to Access, Inc",
+    "contact": "Kathy-Ann Riley",
+    "email": "kariley@able2access.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Access by Design (HUB)",
+    "contact": "Kimberly Goss",
+    "email": "kgoss@abyd.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Accessibility Check (HUB)",
+    "contact": "Teresa Darr",
+    "email": "tdarr@accessibilitycheck.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Accessology TOO, LLC (HUB)",
+    "contact": "Kristi Avalos, President",
+    "email": "kjavalos@accessology.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Acton - Austin",
+    "contact": "Jeffrey Acton",
+    "email": "jacton@actonpc.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "ADICO (HUB)",
+    "contact": "Loan Allen",
+    "email": "loan@adico-llc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ADS Texas, PLLC",
+    "contact": "Laura Fulkerson",
+    "email": "laura@ads-texas.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "AE Design Group, Inc.",
+    "contact": "",
+    "email": "",
+    "service": "Electrical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Agnew Associates, Inc.",
+    "contact": "Nathan Agnew",
+    "email": "nagnew@agnewassociates.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Alderson & Associate, Inc - SA (HUB)",
+    "contact": "Dean Alderson",
+    "email": "dean@alderson-inc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Alliance Geotechinical Group (HUB)",
+    "contact": "Michael Roland, P.E., Tina Morris, Business Dev",
+    "email": "mroland@aggengr.com; tmorris@aggengr.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Alliance Geotechinical Group (HUB)",
+    "contact": "Michael Roland, P.E., Tina Morris, Business Dev",
+    "email": "mroland@aggengr.com; tmorris@aggengr.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Alpha Consulting Engineers, Inc. - Plano (HUB)",
+    "contact": "Thom Campbell",
+    "email": "t.campbell@alphaengtx.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Alpha Consulting Engineers, Inc. - San Antonio (HUB)",
+    "contact": "Amol Kulkarni",
+    "email": "amol.k@alphaengtx.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ameresco",
+    "contact": "Christy Stuart",
+    "email": "cstewart@ameresco.com",
+    "service": "Capital Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ameresco",
+    "contact": "Christy Stuart",
+    "email": "cstewart@ameresco.com",
+    "service": "Energy Code, Plan Review, Investigations",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ameresco",
+    "contact": "Christy Stuart",
+    "email": "cstewart@ameresco.com",
+    "service": "Performance Engineering",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "AMTECH Solutions",
+    "contact": "Wahid Manawi",
+    "email": "WahidManawi@amtechsls.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "AMTECH Solutions",
+    "contact": "Wahid Manawi",
+    "email": "WahidManawi@amtechsls.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Architexas",
+    "contact": "",
+    "email": "",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Architexas",
+    "contact": "",
+    "email": "",
+    "service": "Texas Historical Commission Analysis",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ARMKO Industries, Inc.",
+    "contact": "Ray Stringer",
+    "email": "ray.stringer4848@armko.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Arnold & Associates (HUB)",
+    "contact": "Wendy Arnold-Kelleher",
+    "email": "wkelleher@arnoldbec.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Artisan Industry LLC",
+    "contact": "Kevin Hale",
+    "email": "kevin@artisanindustry.com",
+    "service": "Interiors",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Atkins North America MSA on hold",
+    "contact": "",
+    "email": "",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Atkins North America MSA on hold",
+    "contact": "",
+    "email": "",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Atkins North America MSA on hold",
+    "contact": "",
+    "email": "",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Atkins North America MSA on hold",
+    "contact": "",
+    "email": "",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Atlas Technology Consulting and Management, LLC (HUB)",
+    "contact": "William Scabora",
+    "email": "William.Scabora@atlas-consulting.co",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Atlas Technology Consulting and Management, LLC (HUB)",
+    "contact": "William Scabora",
+    "email": "William.Scabora@atlas-consulting.co",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Auric Engineers",
+    "contact": "Dustin A Hannah, PE",
+    "email": "dustin.hannah@auricengineers.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Austech Roof Consultants, Inc. - San Antonio",
+    "contact": "Ken Ollinger",
+    "email": "ken@austechrci.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Austech Roof Consultants, Inc. - San Antonio",
+    "contact": "Ken Ollinger",
+    "email": "ken@austechrci.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "BAI, LLC - Dallas",
+    "contact": "Richard Boner, Principle",
+    "email": "rboner@baiaustin.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "BAI, LLC - Dallas",
+    "contact": "Richard Boner, Principle",
+    "email": "rboner@baiaustin.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Baird, Hampton & Brown, Inc.",
+    "contact": "Ian Bost, Priniciple",
+    "email": "ibost@bhbinc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Baird, Hampton & Brown, Inc.",
+    "contact": "Ian Bost, Priniciple",
+    "email": "ibost@bhbinc.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Baird, Hampton & Brown, Inc.",
+    "contact": "Ian Bost, Priniciple",
+    "email": "ibost@bhbinc.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Baird, Hampton & Brown, Inc.",
+    "contact": "Ian Bost, Priniciple",
+    "email": "ibost@bhbinc.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Baird, Hampton & Brown, Inc.",
+    "contact": "Ian Bost, Priniciple",
+    "email": "ibost@bhbinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "BDA Accessibility (HUB)",
+    "contact": "Bonnie Anderson",
+    "email": "Bonnie@txras.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Bosma Design Solutions, Inc. (HUB)",
+    "contact": "Dwane Bosma, Kate Reed-RFQ",
+    "email": "dwane@bosmadesign.com; kate@bosmadesign.com",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Bowmen (prev 1519 Surveying, LLC)",
+    "contact": "On Hold per Ben",
+    "email": "",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Bowmen (prev 1519 Surveying, LLC)",
+    "contact": "On Hold per Ben",
+    "email": "",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Bradshaw and Associates, Inc.",
+    "contact": "Bobby Bradshaw, President",
+    "email": "robertb@bradshawsurveying.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Braun Intertec",
+    "contact": "John A. Focht III, P.E., Tom Posey, P.E., Shane Nance, P.E.",
+    "email": "jfocht@braunintertec.com; TPosey@braunintertec.com; snance@braunintertec.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Braun Intertec",
+    "contact": "John A. Focht III, P.E., Tom Posey, P.E., Shane Nance, P.E.",
+    "email": "jfocht@braunintertec.com; TPosey@braunintertec.com; snance@braunintertec.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Braun Intertec",
+    "contact": "Scott F. Holm, C.B.O.",
+    "email": "Sholm@BraunIntertec.com",
+    "service": "Storm Shelter Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Brooks & Sparks, Inc.",
+    "contact": "Randy Sparks, Principle",
+    "email": "randys@brooksandsparks.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Brooks & Sparks, Inc.",
+    "contact": "Randy Sparks, Principle",
+    "email": "randys@brooksandsparks.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Brooks & Sparks, Inc.",
+    "contact": "Randy Sparks, Principle",
+    "email": "randys@brooksandsparks.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Building Solutions (Kesler Realty Advisors Corp)",
+    "contact": "Dennis Palmer, Sr VP",
+    "email": "dpalmer@buildingsolns.com",
+    "service": "Building Assessments",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Building Solutions (Kesler Realty Advisors Corp)",
+    "contact": "Dennis Palmer, Sr VP",
+    "email": "dpalmer@buildingsolns.com",
+    "service": "Energy Code, Plan Review, Investigations",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Building Solutions (Kesler Realty Advisors Corp)",
+    "contact": "Dennis Palmer, Sr VP",
+    "email": "dpalmer@buildingsolns.com",
+    "service": "Dallas Green Building",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Building Solutions (Kesler Realty Advisors Corp)",
+    "contact": "Dennis Palmer, Sr VP",
+    "email": "dpalmer@buildingsolns.com",
+    "service": "Construction Program Management",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Building Solutions (Kesler Realty Advisors Corp)",
+    "contact": "Dennis Palmer, Sr VP",
+    "email": "dpalmer@buildingsolns.com",
+    "service": "LEED Program Management",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "C3 (Sims Engineering-HUB)",
+    "contact": "Chris Sims, Principal Engineer",
+    "email": "csims@c3eng.net",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Callahan Structural Engineering",
+    "contact": "Patrick Callahan, President",
+    "email": "pcallahan@callahaneng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Campos Engineering, Inc. (HUB)",
+    "contact": "Michael McKee, Associate Principal",
+    "email": "mmckee@camposengineering.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CBRE Heery, Inc.",
+    "contact": "Jill Hackett, Business Dev Mngr",
+    "email": "Jill.Hackett@cbre.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CBRE Heery, Inc.",
+    "contact": "Jill Hackett, Business Dev Mngr",
+    "email": "Jill.Hackett@cbre.com",
+    "service": "Sports",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Cedrick Frank Associates (HUB)",
+    "contact": "Cedrick Frank, President",
+    "email": "cfrank@cfassoc.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Cedrick Frank Associates (HUB)",
+    "contact": "Cedrick Frank, President",
+    "email": "cfrank@cfassoc.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CEI Engineering Associates, Inc.",
+    "contact": "Jeffery Bresee, PE, Dallas Office",
+    "email": "jbresee@ceieng.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CEI Engineering Associates, Inc.",
+    "contact": "Jeffery Bresee, PE, Dallas Office",
+    "email": "jbresee@ceieng.com",
+    "service": "Sports",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CEI Engineering Associates, Inc.",
+    "contact": "Jeffery Bresee, PE, Dallas Office",
+    "email": "jbresee@ceieng.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CEI Engineering Associates, Inc.",
+    "contact": "Jeffery Bresee, PE, Dallas Office",
+    "email": "jbresee@ceieng.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Chanin Engineering",
+    "contact": "Miguel Chanin",
+    "email": "miguel@chaninengineering.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Childress Engineering Services",
+    "contact": "Joey Childress",
+    "email": "jchildress@cesglobal.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "City of Austin- Small & Minority Business Resources Dept",
+    "contact": "Eddie Bynog",
+    "email": "SMBR.resources@austintexas.gov; eddie.bynog@AustinTexas.gov",
+    "service": "Trade Organization",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Civil-Surv",
+    "contact": "Michael Hall, President",
+    "email": "michael@civil-surv.net",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CJG Engineers",
+    "contact": "Britt Gardner",
+    "email": "bgardner@cjgengineers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cleary Zimmermann Engineers, LLC",
+    "contact": "Jonathan Garcia",
+    "email": "jonathang@clearyzimmermann.com",
+    "service": "Commissioning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cleary Zimmermann Engineers, LLC -San Antonio",
+    "contact": "Jonathan Garcia",
+    "email": "jonathang@clearyzimmermann.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CMJ",
+    "contact": "Angie McCullough",
+    "email": "amccullough@cmjengr.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CMJ",
+    "contact": "Angie McCullough",
+    "email": "amccullough@cmjengr.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CMTA Consulting Engineers",
+    "contact": "Ken Seibert, President",
+    "email": "kseibert@cmtaegrs.com",
+    "service": "Commissioning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CMTA Consulting Engineers",
+    "contact": "Ken Seibert, President",
+    "email": "kseibert@cmtaegrs.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Coleman & Associates (HUB)",
+    "contact": "Marissa McKinney, Principle/Studio Mgr",
+    "email": "marissa@colemanandassoc.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Combs Consulting Group (HUB)",
+    "contact": "Carrie Combs, President",
+    "email": "Carrie.Combs@combs-group.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Combs Consulting Group (HUB)",
+    "contact": "Carrie Combs, President",
+    "email": "Carrie.Combs@combs-group.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Combs Consulting Group (HUB)",
+    "contact": "Carrie Combs, President",
+    "email": "Carrie.Combs@combs-group.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Conley Group, Inc.",
+    "contact": "Thom Tramposch",
+    "email": "ttramposch@conleygroup.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Conley Group, Inc.",
+    "contact": "Keneth Paar",
+    "email": "kpaar@conleygroup.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CONNECT Structural Engineers, Inc.",
+    "contact": "Nathan Cole, PE, President",
+    "email": "ncole@connectstructural.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "yes",
+    "firm": "Construction Cost Management, Inc. (HUB)",
+    "contact": "Katy Abraham",
+    "email": "Katy@constructioncostmanagement.com",
+    "service": "Cost Estimating",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cooper-Lochte",
+    "contact": "Jason Lochte",
+    "email": "jasonl@cooper-lochte.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cosper & Associates, Inc.",
+    "contact": "James Cosper, President",
+    "email": "jcosper@cosperfsc.com",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Counihan and Associates (HUB)",
+    "contact": "Melissa Counihan, COO",
+    "email": "melissa@counihanassoc.com",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Counsilman Hunsaker",
+    "contact": "Darren Bevard, Principle",
+    "email": "darrenbevard@chh2o.com",
+    "service": "Aquatic",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Crux Solutions",
+    "contact": "Drew Deathridage",
+    "email": "ddeatherage@cruxsolutions.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Crux Solutions",
+    "contact": "Drew Deathridage",
+    "email": "ddeatherage@cruxsolutions.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Crux Solutions",
+    "contact": "Drew Deathridage",
+    "email": "ddeatherage@cruxsolutions.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Crux Solutions",
+    "contact": "Drew Deathridage",
+    "email": "ddeatherage@cruxsolutions.com",
+    "service": "Lighting",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CSF Consulting, LP",
+    "contact": "Carlos Gutierrez",
+    "email": "carlosg@csfengineers.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CSF Consulting, LP",
+    "contact": "Carlos Gutierrez",
+    "email": "carlosg@csfengineers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CSF Consulting, LP",
+    "contact": "Carlos Gutierrez",
+    "email": "carlosg@csfengineers.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "CSF Consulting, LP",
+    "contact": "Carlos Gutierrez",
+    "email": "carlosg@csfengineers.com",
+    "service": "Environmental",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cude Engineers",
+    "contact": "Josh Cude",
+    "email": "",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cude Engineers",
+    "contact": "Josh Cude",
+    "email": "",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cunningham Allen Inc.",
+    "contact": "Bob Allen, Principle",
+    "email": "rallen@cunningham-allen.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Cunningham Allen Inc.",
+    "contact": "Bob Allen, Principle",
+    "email": "rallen@cunningham-allen.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Curtainwall Design Consulting",
+    "contact": "Steve Grant",
+    "email": "sgrant@cdc-usa.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Curv Compliance, LLC",
+    "contact": "Fernando Figueroa, President",
+    "email": "ffigueroa@curvcompliance.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Dally + Associates, Inc. (HUB)",
+    "contact": "Fred Dally",
+    "email": "fdally@dallyassociates.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Dally + Associates, Inc. (HUB)",
+    "contact": "Fred Dally",
+    "email": "fdally@dallyassociates.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "DataCom Design Group, LLC (HUB)",
+    "contact": "John Hicks, President",
+    "email": "jhicks@datacomdesign.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "DataCom Design Group, LLC (HUB)",
+    "contact": "John Hicks, President",
+    "email": "jhicks@datacomdesign.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "DataCom Design Group, LLC (HUB)",
+    "contact": "John Hicks, President",
+    "email": "jhicks@datacomdesign.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "DataCom Design Group, LLC (HUB)",
+    "contact": "John Hicks, President",
+    "email": "jhicks@datacomdesign.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Datum Engineers, Inc.",
+    "contact": "Robert Fry, Sr VP",
+    "email": "robertf@datumengineers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - Austin",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - Dallas",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - El Paso",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - Houston",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - McAllen",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DBR Engineering Consultants, Inc. - San Antonio",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Diverse Studio (HUB)",
+    "contact": "Francisco Velasquez or Wes Thiele",
+    "email": "fvelasquez@diverse-studio.com; wthiele@diverse-studio.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Diverse Studio (HUB)",
+    "contact": "Francisco Velasquez or Wes Thiele",
+    "email": "fvelasquez@diverse-studio.com; wthiele@diverse-studio.com",
+    "service": "Interiors",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "DM Food Service Design Consulting",
+    "contact": "Darren Martinez",
+    "email": "darren@dmfsd.com",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "DryTec Moisture Protection Technology Consultants (HUB)",
+    "contact": "Liz Caballero, President",
+    "email": "lcaballero@drytecmptc.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Austin",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Austin",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Austin",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Austin",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Austin",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - FTW",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - FTW",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - FTW",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - FTW",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - FTW",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Midland",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Midland",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Midland",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Midland",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Dunaway Associates, Inc. - Midland",
+    "contact": "Chris Wilde",
+    "email": "CWilde@dunawayassociates.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "E4H",
+    "contact": "John Koehler",
+    "email": "john.koehler@e4harchitecture.com",
+    "service": "Lab Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ECS Southwest",
+    "contact": "Matt Robbins",
+    "email": "Mrobbins@ecslimited.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ECS Southwest",
+    "contact": "Matt Robbins",
+    "email": "Mrobbins@ecslimited.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EEA Consulting Engineers (MSA on hold)",
+    "contact": "",
+    "email": "",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EFI Global, Inc,",
+    "contact": "Rick Anderson",
+    "email": "rick.anderson@efiglobal.com",
+    "service": "Asbestos",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EIKON Consultant Group, LLC",
+    "contact": "Brad Isbell",
+    "email": "Bisbell@eikoncg.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EIKON Consultant Group, LLC",
+    "contact": "Brad Isbell",
+    "email": "Bisbell@eikoncg.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EIKON Consultant Group, LLC",
+    "contact": "Brad Isbell",
+    "email": "Bisbell@eikoncg.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EIKON Consultant Group, LLC",
+    "contact": "Jeff Isbell, PE, Cody Johnson, PE",
+    "email": "jisbell@eikoncg.com; cjohnson@eikoncg.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "EIKON Consultant Group, LLC",
+    "contact": "Justin Davidson",
+    "email": "Jdavidson@eikoncg.com",
+    "service": "Storm Shelter Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Engineered Exteriors, PLLC (HUB)",
+    "contact": "Jennifer Doyle, PE",
+    "email": "jen@engexteriors.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Enprotec Hibbs & Todd",
+    "contact": "David Todd",
+    "email": "david.todd@e-ht.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Enprotec Hibbs & Todd",
+    "contact": "David Todd",
+    "email": "david.todd@e-ht.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ESA Energy Systems Associates",
+    "contact": "Chris Carter",
+    "email": "ccarter@esa-engineers.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Estes, McClure & Associates, Inc.",
+    "contact": "Josh Gentry",
+    "email": "jgentry@emaengineer.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Estes, McClure & Associates, Inc.",
+    "contact": "Josh Gentry",
+    "email": "jgentry@emaengineer.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Estes, McClure & Associates, Inc. - D/FTW",
+    "contact": "Josh Gentry",
+    "email": "jgentry@emaengineer.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "ETTL Engineers (HUB)",
+    "contact": "C. Brandon Quinn, P.E., James Aldredge",
+    "email": "bquinn@ettlinc.com; jaldredge@ettlinc.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "ETTL Engineers (HUB)",
+    "contact": "C. Brandon Quinn, P.E., James Aldredge",
+    "email": "bquinn@ettlinc.com; jaldredge@ettlinc.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Facility Programming, LTD",
+    "contact": "Doug Lowe, President",
+    "email": "douglowe@facilityprogramming.com",
+    "service": "Lab Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Facility Programming, LTD",
+    "contact": "Doug Lowe, President",
+    "email": "douglowe@facilityprogramming.com",
+    "service": "Architectural Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Falkofske Engineering, Inc.",
+    "contact": "Dawn Falkofske",
+    "email": "dawn@falkofske.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Farnsworth",
+    "contact": "Matt Morgan",
+    "email": "mmorgan@f-w.com",
+    "service": "Storm Shelter Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "FCA Design (company closed 3.31.25)",
+    "contact": "Chris Clements",
+    "email": "chrisc@fcadesign.com",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Fire Protection Consulting Group",
+    "contact": "Temple Kennedy, Partner",
+    "email": "temple@firepcg.com",
+    "service": "Energy Code, Plan Review, Investigations",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Fittz & Shipman, LLC (HUB)",
+    "contact": "Daniel Dotson",
+    "email": "ddotson@fittzshipman.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Fittz & Shipman, LLC (HUB)",
+    "contact": "Daniel Dotson",
+    "email": "ddotson@fittzshipman.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Fittz & Shipman, LLC (HUB)",
+    "contact": "Daniel Dotson",
+    "email": "ddotson@fittzshipman.com",
+    "service": "Land Surveying",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Flores Geotechnical, LLC",
+    "contact": "Johnny F Flores, P.E.",
+    "email": "jflores@floresgeotech.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Foodservice Design Professionals (DFW)",
+    "contact": "Lance Brooks",
+    "email": "lbrooks@fdp.org",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Foodservice Design Professionals (H,A, SA)",
+    "contact": "Melissa Moore",
+    "email": "mmoore@fdp.org",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Force Engineering and Testing",
+    "contact": "Jonathon Green",
+    "email": "jgreen@forceengineeringtesting.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Frank W. Neal & Associates, Inc.",
+    "contact": "Kevin Goodman, PE",
+    "email": "kgoodman@fwna-eng.com",
+    "service": "Consulting",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Frank W. Neal & Associates, Inc.",
+    "contact": "Kevin Goodman, PE",
+    "email": "kgoodman@fwna-eng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Fugro USA Land, Inc.",
+    "contact": "Denton \"Denny\" Kort, P.E., Ed Saade",
+    "email": "d.kort@fugro.com; Esaade@fugro.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Fugro USA Land, Inc.",
+    "contact": "Denton \"Denny\" Kort, P.E., Ed Saade",
+    "email": "d.kort@fugro.com; Esaade@fugro.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Land Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Hydrolics & Hydrology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "SUEI",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "G&A|McAdams",
+    "contact": "Josh Barton",
+    "email": "JBarton@mcadamsco.com",
+    "service": "Athletic Field and Event Design",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Garza EMC, LLC (HUB)",
+    "contact": "Rudy Garza",
+    "email": "rgarza@garzaemc.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Garza EMC, LLC (HUB)",
+    "contact": "Rudy Garza",
+    "email": "rgarza@garzaemc.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Garza EMC, LLC (HUB)",
+    "contact": "Rudy Garza",
+    "email": "rgarza@garzaemc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "yes",
+    "firm": "Geotex Engineering (HUB)",
+    "contact": "Jud Sherman, Jennifer King",
+    "email": "jsherman@dsenglabs.com; jenniferk@dsenglabs.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Geotex Engineering (HUB)",
+    "contact": "Mark Thomas, Jennifer king",
+    "email": "mgthomas@dsenglabs.com; jenniferk@dsenglabs.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Gessner Engineering",
+    "contact": "Prashant Patil, Sarah Korpita, VP of Client Experience",
+    "email": "ppatil@gessnereng.com; skorpita@gessnereng.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Gessner Engineering",
+    "contact": "Prashant Patil, Sarah Korpita, VP of Client Experience",
+    "email": "ppatil@gessnereng.com; skorpita@gessnereng.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Gignac Landscape Architecture",
+    "contact": "Robert Gignac",
+    "email": "gignaclandscape@aol.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Gil Engineering Associates, Inc. (HUB)",
+    "contact": "Victor Gil",
+    "email": "vgil@gilengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Gil Engineering Associates, Inc. (HUB)",
+    "contact": "Victor Gil",
+    "email": "vgil@gilengineering.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Glenn Engineering Corp. (HUB)",
+    "contact": "Mike Glenn",
+    "email": "cmglenn@glennengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Glenn Engineering Corp. (HUB)",
+    "contact": "Mike Glenn",
+    "email": "cmglenn@glennengineering.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Goff Engineering & Surveying",
+    "contact": "Bill Hickam",
+    "email": "bhickam@goffengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Goff Engineering & Surveying",
+    "contact": "Bill Hickam",
+    "email": "bhickam@goffengineering.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Goff Engineering & Surveying",
+    "contact": "Bill Hickam",
+    "email": "bhickam@goffengineering.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Green Living",
+    "contact": "Elizabeth Repin",
+    "email": "beth@greenlivingllc.com",
+    "service": "LEED",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ground Penetrating Radar Systems (GPRS)",
+    "contact": "Jacob Blust",
+    "email": "Jacob.Blust@gprsinc.com",
+    "service": "SUEI",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Hagood Engineering Associates",
+    "contact": "Debbie Bauerkemper",
+    "email": "DebbieB@HEAENG.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "SUEI",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Halff Associates, Inc.",
+    "contact": "Paul Riley, VP",
+    "email": "Prielly@halff.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Halford Busby, LLC (HUB)",
+    "contact": "Esther Halford, President",
+    "email": "ehalford@halfordbusby.com",
+    "service": "Scheduling",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Halford Busby, LLC (HUB)",
+    "contact": "Esther Halford, President",
+    "email": "ehalford@halfordbusby.com",
+    "service": "Cost Estimating",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Halford Busby, LLC (HUB)",
+    "contact": "Esther Halford, President",
+    "email": "ehalford@halfordbusby.com",
+    "service": "Project Management",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Henderson Rogers, Inc. (HUB)",
+    "contact": "Elaine Rodgers, President",
+    "email": "erogers@hendersonrogers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Hendrix Consulting Engineers, P.C.",
+    "contact": "Byron Hendrix, Principle",
+    "email": "byronh@hcengineer.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "HL Construction Management Inc.",
+    "contact": "Ryan Craven, Principal",
+    "email": "RCraven@HLCMInc.com",
+    "service": "Cost Estimating",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Hollon + Canon, LLC",
+    "contact": "Mel Hollon",
+    "email": "mhollon@hollon-cannon.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Holt Engineering",
+    "contact": "Steve Johndon",
+    "email": "s.johnson@holteng.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Holt Engineering",
+    "contact": "Steve Johndon",
+    "email": "s.johnson@holteng.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp.",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -Austin",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -Austin",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -Austin *No MSA for Structural",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -Dallas",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -Dallas",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -San Antonio",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "IMEG Corp. -San Antonio",
+    "contact": "David Smith",
+    "email": "David.A.Smith@imegcorp.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Innovative Engineering Group",
+    "contact": "Benchmark Harris, COO",
+    "email": "Benchmark.Harris@iegengineers.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Innovative Engineering Group",
+    "contact": "Benchmark Harris, COO",
+    "email": "Benchmark.Harris@iegengineers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Intelligent Engineering Services, LLP (HUB)",
+    "contact": "Stephanie Silva, RFQ",
+    "email": "ssilva@ie-services.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Isbell Engineering Group, Inc.",
+    "contact": "David Isbell, President",
+    "email": "disbell@isbellec.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Isbell Engineering Group, Inc.",
+    "contact": "David Isbell, President",
+    "email": "disbell@isbellec.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jacob Martin",
+    "contact": "Tal Fillingim",
+    "email": "tal@jacobmartin.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jacob Martin",
+    "contact": "Tal Fillingim",
+    "email": "tal@jacobmartin.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jacob Martin",
+    "contact": "Tal Fillingim",
+    "email": "tal@jacobmartin.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jensen Hughes, Inc.",
+    "contact": "Consulting Services - no email",
+    "email": "",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jensen Hughes, Inc.",
+    "contact": "Consulting Services - no email",
+    "email": "",
+    "service": "Security Risk Consulting",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jensen Hughes, Inc.",
+    "contact": "Consulting Services - no email",
+    "email": "",
+    "service": "Building Code Consulting",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jensen Hughes, Inc.",
+    "contact": "Consulting Services - no email",
+    "email": "",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Jensen Hughes, Inc.",
+    "contact": "Consulting Services - no email",
+    "email": "",
+    "service": "Forensic Investigations",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "JMK Foodservice Consulting & Design, LLC",
+    "contact": "John Pace, President",
+    "email": "jpace@jmkda.net",
+    "service": "Foodservice",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Johnson & Pace Incorporated (HUB)",
+    "contact": "Wade Johnson",
+    "email": "wadej@johnsonpace.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Johnson & Pace Incorporated (HUB)",
+    "contact": "Wade Johnson",
+    "email": "wadej@johnsonpace.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Johnson & Pace Incorporated (HUB)",
+    "contact": "Wade Johnson",
+    "email": "wadej@johnsonpace.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Johnson & Pace Incorporated (HUB)",
+    "contact": "Wade Johnson",
+    "email": "wadej@johnsonpace.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Johnson & Pace Incorporated (HUB)",
+    "contact": "Wade Johnson",
+    "email": "wadej@johnsonpace.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Johnson Volk Consulting, Inc.",
+    "contact": "Claudio Segovia",
+    "email": "claudio.segovia@johnsonvolk.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Johnson Volk Consulting, Inc.",
+    "contact": "Claudio Segovia",
+    "email": "claudio.segovia@johnsonvolk.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Johnston, LLC",
+    "contact": "Alan Johnston, CEO",
+    "email": "alan.johnston@johnstonllc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Jones/DBR Engineering Company (HUB)",
+    "contact": "Randy Curry, President",
+    "email": "rcurry@dbrinc.com; jscarsdale@jonesdbr.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Jose I. Guerra, Inc. (HUB)",
+    "contact": "Rick Guerra, Debby Williams, RFQ",
+    "email": "RGUERRA@GUERRA.COM; dwilliams@guerra.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Jose I. Guerra, Inc. (HUB)",
+    "contact": "Rick Guerra, Debby Williams, RFQ",
+    "email": "RGUERRA@GUERRA.COM; dwilliams@guerra.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Jose I. Guerra, Inc. (HUB)",
+    "contact": "Rick Guerra, Debby Williams, RFQ",
+    "email": "RGUERRA@GUERRA.COM; dwilliams@guerra.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Austin (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Dallas (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Dallas (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Dallas (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Fort Worth (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Fort Worth (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Houston (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "JQ Infrastructure LLC -Lubbock (HUB)",
+    "contact": "Carlo Taddei",
+    "email": "ctaddei@jqeng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "JRB Engineering, LLC",
+    "contact": "Eric Garcia",
+    "email": "egarcia@jrbengineering.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "JRB Engineering, LLC",
+    "contact": "Eric Garcia",
+    "email": "egarcia@jrbengineering.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kaluza, Inc.",
+    "contact": "Llarance Turner",
+    "email": "lturner@kaluzainc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "KCA Engineers, Inc.",
+    "contact": "Kevin Kylar",
+    "email": "kkyler@kcaeng.net",
+    "service": "Commissioning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "KCA Engineers, Inc. - SA",
+    "contact": "Kevin Kylar",
+    "email": "kkyler@kcaeng.net",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "KCI Technologies, Inc.",
+    "contact": "George Peck",
+    "email": "George.Peck@kci.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "KCI Technologies, Inc.",
+    "contact": "George Peck",
+    "email": "George.Peck@kci.com",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "KCI Technologies, Inc.",
+    "contact": "George Peck",
+    "email": "George.Peck@kci.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Austin",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Bryan",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Dallas",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -FTW",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Houston",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Houston",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -Lubbock",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kimley-Horn and Associates, Inc. -SA",
+    "contact": "Underwood, Richard",
+    "email": "Richard.Underwood@kimley-horn.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kleinfelder",
+    "contact": "Kelly Daniel, PG",
+    "email": "KDaniel@kleinfelder.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kleinfelder",
+    "contact": "Kelly Daniel, PG",
+    "email": "KDaniel@kleinfelder.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Knudson LP (HUB)",
+    "contact": "Patricia Knudson Joiner, President",
+    "email": "pjoiner@knudsonlp.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kudela & Weinheimer",
+    "contact": "Thaddeus Kudela",
+    "email": "tkudela@kwtexas.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kudela & Weinheimer - San Antonio",
+    "contact": "Wesley Salazar",
+    "email": "wsalazar@kwtexas.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Kuhn & Associate (Alliance One, LLC)",
+    "contact": "Bob Kuhn, President",
+    "email": "Bkuhn@kuhnandassociates.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "L.A. Fuess Partners",
+    "contact": "Sue Ingram",
+    "email": "singram@lafp.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "L.A. Fuess Partners",
+    "contact": "Sue Ingram",
+    "email": "singram@lafp.com",
+    "service": "Storm Shelter Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Austin",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; jgarner@langan.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Austin",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; rbray@langan.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Austin",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; rlo@langan.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Dallas",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; mhardy@langan.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Dallas",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; bhenry@langan.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Dallas",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; gdowell@langan.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Dallas",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; sdavid@langan.com",
+    "service": "Alternative Energy",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Dallas",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; jyoung@langan.com",
+    "service": "Digital Solutions",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Katy",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; kbogardus@langan.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Katy",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; lwong@langan.com",
+    "service": "Environmental",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - New Jersey",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; sishak@langan.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langan - Tyler",
+    "contact": "Rob Adams",
+    "email": "radams@langan.com; brossman@langan.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langerman Foster Engineering Company, LLC",
+    "contact": "Joe Dickinson, PE",
+    "email": "JDickinson@LFECtx.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Langerman Foster Engineering Company, LLC",
+    "contact": "Joe Dickinson, PE",
+    "email": "JDickinson@LFECtx.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "LCA, Inc.",
+    "contact": "John Landgraf",
+    "email": "jfl@lcaodessa.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "LCA, Inc.",
+    "contact": "John Landgraf",
+    "email": "jfl@lcaodessa.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Lee Engineering, LLC",
+    "contact": "Joseph Short",
+    "email": "jshort@lee-eng.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Lina T. Ramey & Associates, Inc. (LTRA) HUB",
+    "contact": "Gomez, Mike",
+    "email": "mgomez@ltraengineers.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Lina T. Ramey & Associates, Inc. (LTRA) HUB",
+    "contact": "Gomez, Mike",
+    "email": "mgomez@ltraengineers.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Lina T. Ramey & Associates, Inc. (LTRA) HUB",
+    "contact": "Gomez, Mike",
+    "email": "mgomez@ltraengineers.com",
+    "service": "SUEI",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Linedrive Consulting, LLC",
+    "contact": "John Wallis",
+    "email": "wallis.john.b@gmail.com",
+    "service": "Storm Shelter Review",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "LTY Engineers, PLLC (HUB)",
+    "contact": "Li-wei Yu, Principle",
+    "email": "liwei.yu@lty-engineers.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "LTY Engineers, PLLC (HUB)",
+    "contact": "Li-wei Yu, Principle",
+    "email": "liwei.yu@lty-engineers.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "M.A. Engineering",
+    "contact": "Mustapha Assi",
+    "email": "Mustapha.assi@maengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "M.A. Engineering",
+    "contact": "Mustapha Assi",
+    "email": "Mustapha.assi@maengineering.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "M2 Consulting, LLC",
+    "contact": "Mitchell McKinley",
+    "email": "mitch@m2.consulting",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "M2 Consulting, LLC",
+    "contact": "Mitchell McKinley",
+    "email": "mitch@m2.consulting",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Maestas & Associates, LLC",
+    "contact": "Ernest Maestas",
+    "email": "emaestas@maesce.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Maestas & Associates, LLC",
+    "contact": "Ernest Maestas",
+    "email": "emaestas@maesce.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Maestas & Associates, LLC (HUB)",
+    "contact": "Ernest Maestas, President",
+    "email": "emaestas@maesce.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Malone/Wheeler, Inc. -Austin",
+    "contact": "Rick Wheeler, President",
+    "email": "rickw@malonewheeler.net",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Malone/Wheeler, Inc. -San Antonio",
+    "contact": "Rick Wheeler, President",
+    "email": "rickw@malonewheeler.net",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Maly & Associates, Inc.",
+    "contact": "Maly, Robert",
+    "email": "robert.maly@att.net",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Matrix Structural Engineers (HUB)",
+    "contact": "Moyeen Haque, Ph.D., P.E. or Travis Koehring, P.E.",
+    "email": "Moyeen@matrixstructural.com;\ntkoehring@matrixstructural.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MCA Design Group",
+    "contact": "Fernando Calderon",
+    "email": "fernando.calderon@mcacom.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MCA Design Group",
+    "contact": "Fernando Calderon",
+    "email": "fernando.calderon@mcacom.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MCA Design Group",
+    "contact": "Fernando Calderon",
+    "email": "fernando.calderon@mcacom.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ME&E Engineering",
+    "contact": "Dustin Sullivan or Nana Naisbitt",
+    "email": "dustin@meneengineering.com; nana@meneengineering.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ME&E Engineering",
+    "contact": "Dustin Sullivan or Nana Naisbitt",
+    "email": "dustin@meneengineering.com; nana@meneengineering.com",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MEP Engineering, Inc. -A",
+    "contact": "Randy Fuston, P.E.",
+    "email": "rfuston@mepengineering.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MEP Engineering, Inc. -SA",
+    "contact": "Josh Peterson, Associate Principal",
+    "email": "jpeterson@mepengineering.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Meyer Inspection Services, LLC",
+    "contact": "Stephen Meyer",
+    "email": "meyerinspectionservices@gmail.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Michael Lea",
+    "contact": "Michael Lea",
+    "email": "michael@mle-structural.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MMA",
+    "contact": "Jacob Sumpter, AICP",
+    "email": "jsumpter@mmatexas.com; ataylor@mmatexas.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MMA",
+    "contact": "Jacob Sumpter, AICP",
+    "email": "jsumpter@mmatexas.com; ataylor@mmatexas.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MMA",
+    "contact": "Jacob Sumpter, AICP",
+    "email": "jsumpter@mmatexas.com; ataylor@mmatexas.com",
+    "service": "Planning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MMA",
+    "contact": "Jacob Sumpter, AICP",
+    "email": "jsumpter@mmatexas.com; ataylor@mmatexas.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Monumental Engineering Services, LLC",
+    "contact": "Azim Shahparnia, President",
+    "email": "Azim@monumentaleng.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Monumental Engineering Services, LLC",
+    "contact": "Azim Shahparnia, President",
+    "email": "Azim@monumentaleng.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Monumental Engineering Services, LLC",
+    "contact": "Azim Shahparnia, President",
+    "email": "Azim@monumentaleng.com",
+    "service": "Water/Wastewater Facilities",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Monumental Engineering Services, LLC",
+    "contact": "Azim Shahparnia, President",
+    "email": "Azim@monumentaleng.com",
+    "service": "Hydraulic & Hydrology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Morrison Hershfield Corp",
+    "contact": "",
+    "email": "",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Moy Tarin Ramirez Engineers, LLC.",
+    "contact": "Ray Tarin",
+    "email": "rtarin@mtrengineers.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MTG Strategic Partners, LLC",
+    "contact": "Wood, Kayla",
+    "email": "kwood@mtgengineers.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MTG Strategic Partners, LLC",
+    "contact": "Wood, Kayla",
+    "email": "kwood@mtgengineers.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "MTG Strategic Partners, LLC",
+    "contact": "Wood, Kayla",
+    "email": "kwood@mtgengineers.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "MWM Design Group (HUB)",
+    "contact": "Julia Harrod, President",
+    "email": "juliah@mwmdesigngroup.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "MWM Design Group (HUB)",
+    "contact": "Julia Harrod, President",
+    "email": "juliah@mwmdesigngroup.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "MWM Design Group (HUB)",
+    "contact": "Julia Harrod, President",
+    "email": "juliah@mwmdesigngroup.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Nathan D. Maier Consulting Engineers, Inc.",
+    "contact": "Civil Legal Expert - no email",
+    "email": "",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Nathan D. Maier Consulting Engineers, Inc.",
+    "contact": "Survey Legal Expert - no email",
+    "email": "",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Nelson Forensics, LLC",
+    "contact": "Erik Nelson, Owner",
+    "email": "enelson@nelsonforensics.com",
+    "service": "Investigations",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ninyo & Moore",
+    "contact": "Jay Sunderwala, Rich Patrick",
+    "email": "jsunderwala@ninyoandmoore.com; rpatrick@ninyoandmoore.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ninyo & Moore",
+    "contact": "Jay Sunderwala, Rich Patrick",
+    "email": "jsunderwala@ninyoandmoore.com; rpatrick@ninyoandmoore.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Norris D Texas, LLC",
+    "contact": "Joe Daly, Principle",
+    "email": "jdaly@norris-design.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "NV5",
+    "contact": "Kelly Stumpf",
+    "email": "kelly.stumpf@nv5.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "NV5",
+    "contact": "Kelly Stumpf",
+    "email": "kelly.stumpf@nv5.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "NV5",
+    "contact": "Kelly Stumpf",
+    "email": "kelly.stumpf@nv5.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Olsson, Inc",
+    "contact": "Chris Davis",
+    "email": "ccdavis@olsson.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Olsson, Inc",
+    "contact": "Chris Davis",
+    "email": "ccdavis@olsson.com",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Olsson, Inc",
+    "contact": "Chris Davis",
+    "email": "ccdavis@olsson.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Olsson, Inc",
+    "contact": "Chris Davis",
+    "email": "ccdavis@olsson.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Olsson, Inc",
+    "contact": "Chris Davis",
+    "email": "ccdavis@olsson.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Otten Consulting Group, Inc",
+    "contact": "Kathy Rodriguez, Principal",
+    "email": "kathy@statereview.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Pape-Dawson Consulting Engineers, Inc.",
+    "contact": "Jason Diamond, Stacey Weichert",
+    "email": "JDiamond@pape-dawson.com; SWeichert@pape-dawson.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Pape-Dawson Consulting Engineers, Inc.",
+    "contact": "Jason Diamond, Stacey Weichert",
+    "email": "JDiamond@pape-dawson.com; SWeichert@pape-dawson.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Pape-Dawson Consulting Engineers, Inc.",
+    "contact": "Jason Diamond, Stacey Weichert",
+    "email": "JDiamond@pape-dawson.com; SWeichert@pape-dawson.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Peloton Land Solutions",
+    "contact": "Richard Payne",
+    "email": "richard.payne@pelotonland.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Peloton Land Solutions",
+    "contact": "Richard Payne",
+    "email": "richard.payne@pelotonland.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Peloton Land Solutions",
+    "contact": "Richard Payne",
+    "email": "richard.payne@pelotonland.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Persyn Engineering",
+    "contact": "David Wonder, Principal",
+    "email": "dwonder@persyne.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Pickett, Kelm & Associates",
+    "contact": "Gary Pickett",
+    "email": "gpickett@pkainc.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Ponce-Fuess Engineering, LLC (HUB)",
+    "contact": "Lucas Ponce",
+    "email": "LPonce@Ponce-Fuess.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Project Cost Resources (HUB)",
+    "contact": "Greg Edwards, Vice President",
+    "email": "gedwards@pcrcost.com",
+    "service": "Cost Estimating",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "PSI/Intertek",
+    "contact": "Shelly Antley",
+    "email": "shelly.antley@intertek.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "PSI/Intertek",
+    "contact": "Shelly Antley",
+    "email": "shelly.antley@intertek.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Purdy-McGuire (HUB)",
+    "contact": "Kip Hanzlicek, Mechanical Engineer, Principal",
+    "email": "khanzlicek@purdy-mcguire.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Raba Kistner, Inc.",
+    "contact": "David White, RRO, RWI",
+    "email": "dwhite@rkci.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Raba Kistner, Inc.",
+    "contact": "Joanna Armstrong",
+    "email": "jarmstrong@rkci.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Raba Kistner, Inc.",
+    "contact": "Joanna Armstrong",
+    "email": "jarmstrong@rkci.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Raba Kistner, Inc.",
+    "contact": "Thomas Burr, PE",
+    "email": "tburr@rkci.com",
+    "service": "Environmental",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "RAM Companies",
+    "contact": "William (Bill) Cogan",
+    "email": "wcogan@ramcom.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Ramsey Landscape Architects, LLC",
+    "contact": "Ramsey, Mike",
+    "email": "mike.rla@att.net",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Reed, Wells, Benson and Company",
+    "contact": "Nathan Hart, Principal",
+    "email": "nhart@rwb.net",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Reed, Wells, Benson and Company",
+    "contact": "Nathan Hart, Principal",
+    "email": "nhart@rwb.net",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Reed, Wells, Benson and Company",
+    "contact": "Nathan Hart, Principal",
+    "email": "nhart@rwb.net",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Richard N. Berry, PE, Inc.",
+    "contact": "Richard N Berry",
+    "email": "rick@rnbfuel.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "RLK Engineering, Inc.",
+    "contact": "Ronny Klingbeil, President",
+    "email": "ronny@rlkengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Rob Roy Parnell, Inc.",
+    "contact": "Rob Roy Parnell",
+    "email": "robroy.parnell@gmail.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Rogers DeSimone Engineering",
+    "contact": "Vivek Gurjar, PE",
+    "email": "vgurjar@rogersdesimone.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Rogers DeSimone Engineering",
+    "contact": "Vivek Gurjar, PE",
+    "email": "vgurjar@rogersdesimone.com",
+    "service": "Forensic Investigation (Structural)",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Rogers Stringer & McClelland, Inc (RS+M) No Texas MSA",
+    "contact": "Bernie Rogers",
+    "email": "bernie.rogers@rsm-de.com",
+    "service": "Aquatic",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Romine, Romine & Burgess, Inc.",
+    "contact": "Rick Romine, President",
+    "email": "rromine@romineinc.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "R-S-C-R Inc. (HUB)",
+    "contact": "Ron Podojil",
+    "email": "rap@rscrengineers.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Rush Olson Creative and Sports",
+    "contact": "Olson, Rush",
+    "email": "rusholson@yahoo.com",
+    "service": "Sports Creative/Video",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "S & G Engineering Consultants, LLC",
+    "contact": "Joel Seybert, Principle",
+    "email": "joels@SG-CIVIL.COM",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "Commissioning",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "Theatre",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Salas O'Brien, LLC",
+    "contact": "Sean Holder",
+    "email": "sean.holder@salasobrien.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Saunders & Associates",
+    "contact": "Melvin Saunders, Principal",
+    "email": "melvin.saunders@saundersassoc.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Saunders & Associates",
+    "contact": "Melvin Saunders, Principal",
+    "email": "melvin.saunders@saundersassoc.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Saunders & Associates",
+    "contact": "Melvin Saunders, Principal",
+    "email": "melvin.saunders@saundersassoc.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "School District Strategies",
+    "contact": "Brent Alexander, Director of Demographic Research",
+    "email": "balexander@schooldistrictstrategies.com",
+    "service": "Demographics",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Schrickel, Rollins and Associates, Inc.",
+    "contact": "Victor Baxter, President",
+    "email": "vbaxter@sradesign.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Schrickel, Rollins and Associates, Inc.",
+    "contact": "Victor Baxter, President",
+    "email": "vbaxter@sradesign.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Schuler Shook",
+    "contact": "Jack Hagler, Kimberly Corbett Oates, Molli Prince-RFQs",
+    "email": "jhagler@schulershook.com; koates@schulershook.com; mbrackeen@schulershook.com",
+    "service": "Theatre",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Schuler Shook",
+    "contact": "Jack Hagler, Kimberly Corbett Oates, Molli Prince-RFQs",
+    "email": "jhagler@schulershook.com; koates@schulershook.com; mbrackeen@schulershook.com",
+    "service": "Lighting",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Schuler Shook",
+    "contact": "Jack Hagler, Kimberly Corbett Oates, Molli Prince-RFQs",
+    "email": "jhagler@schulershook.com; koates@schulershook.com; mbrackeen@schulershook.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Seal Building Enclosure, LLC",
+    "contact": "Russ Raymond, Principal",
+    "email": "russr@sealbe.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Seal Building Enclosure, LLC",
+    "contact": "Russ Raymond, Principal",
+    "email": "russr@sealbe.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SEC Planning, LLC",
+    "contact": "Baker, Mark",
+    "email": "mbaker@secplanning.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Shah Smith and Associates, Inc. (HUB) (ESC 13-except AISD)",
+    "contact": "Jeff Bolander, President",
+    "email": "jbolander@shahsmith.com",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Shah Smith and Associates, Inc. (HUB) (ESC 13-except AISD)",
+    "contact": "Jeff Bolander, President",
+    "email": "jbolander@shahsmith.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Shawn Kaarlsen & Associates, Inc.",
+    "contact": "Sharn Kaarlsen",
+    "email": "shawn@skaarch.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Simpson Gumpertz & Heger Inc.",
+    "contact": "Nick Floyd, Senior Project Manager",
+    "email": "NTFloyd@sgh.com",
+    "service": "Forensic Investigation (Structural)",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Simpson Gumpertz & Heger Inc. - Houston",
+    "contact": "Nick Floyd, Senior Project Manager",
+    "email": "NTFloyd@sgh.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SKYE MEP",
+    "contact": "Travis McLeod, President",
+    "email": "TMcleod@skyemep.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SKYE MEP",
+    "contact": "Travis McLeod, President",
+    "email": "TMcleod@skyemep.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SKYE MEP",
+    "contact": "Travis McLeod, President",
+    "email": "TMcleod@skyemep.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Smith & Company Architects",
+    "contact": "Terry Smith, President",
+    "email": "tsmith@sc-arch.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Smith & Company Architects",
+    "contact": "Terry Smith, President",
+    "email": "tsmith@sc-arch.com",
+    "service": "Interiors",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Sports Design Group, LLC",
+    "contact": "McDonald, Richard",
+    "email": "sportsdesigngroup@sbcglobal.net",
+    "service": "Sports",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Stanton Engineering Group, LLC",
+    "contact": "Michael Stanton",
+    "email": "michael@stanton-eng.com",
+    "service": "MEP",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Stanton Engineering Group, LLC",
+    "contact": "Michael Stanton",
+    "email": "michael@stanton-eng.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Stanton Engineering Group, LLC",
+    "contact": "Michael Stanton",
+    "email": "michael@stanton-eng.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Steger & Bizzell Engineering, Inc.",
+    "contact": "Perry Steger, President",
+    "email": "perry.steger@stegerbizzell.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Steger & Bizzell Engineering, Inc.",
+    "contact": "Patrick Stevens, COO/Survey Manager",
+    "email": "pjstevens@stegerbizzell.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Strohmeyer Architects Inc",
+    "contact": "Jimmy Strohmeyer, CEO",
+    "email": "jstrohmeyer@huckabee-inc.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "studio 16:19, LLC",
+    "contact": "Brent Baker",
+    "email": "brent@studio1619.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SV Traffic",
+    "contact": "Dena Snyder",
+    "email": "dena.snyder@svtraffic.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "SWA Group",
+    "contact": "Chuck McDaniel",
+    "email": "CMcDaniel@SWAGroup.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "T.S.I. Laboratories",
+    "contact": "Billie Hessler",
+    "email": "tsilabvictoria@gmail.com; tomp@tsilabstx.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "T.S.I. Laboratories",
+    "contact": "Billie Hessler",
+    "email": "tsilabvictoria@gmail.com; tomp@tsilabstx.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Teague Nall and Perkins, Inc.",
+    "contact": "Tom Rutledge/Mike Wilson",
+    "email": "trutledge@tnpinc.com; mwilson@tnpinc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Teague Nall and Perkins, Inc.",
+    "contact": "Tom Rutledge/Mike Wilson",
+    "email": "trutledge@tnpinc.com; mwilson@tnpinc.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Teague Nall and Perkins, Inc.",
+    "contact": "Tom Rutledge/Mike Wilson",
+    "email": "trutledge@tnpinc.com; mwilson@tnpinc.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Technology for Education",
+    "contact": "Dan Stout",
+    "email": "Dan.Stout@tfeconnect.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Terracon",
+    "contact": "",
+    "email": "",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Terracon",
+    "contact": "",
+    "email": "",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Texas Scenic Company, Inc.",
+    "contact": "Michael Freeman, NTX & OK Sales Mngr",
+    "email": "m.freeman@texasscenic.com",
+    "service": "Theatre",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Texas Sports & Civil Engineering (HUB)",
+    "contact": "Kenneth Jurado",
+    "email": "kenneth@texsce.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Texas Sports & Civil Engineering (HUB)",
+    "contact": "Kenneth Jurado",
+    "email": "kenneth@texsce.com",
+    "service": "Sports / Athletics",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The C.T. Brannon Corporation",
+    "contact": "Travis A Bozick",
+    "email": "bozick@brannoncorp.com",
+    "service": "Aquatic",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The C.T. Brannon Corporation",
+    "contact": "Rea Boudreaux",
+    "email": "boudreaux@brannoncorp.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The C.T. Brannon Corporation",
+    "contact": "Casey Coley",
+    "email": "coley@brannoncorp.com",
+    "service": "Aviation Engineering",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "The Chadwell Group, LP (HUB)",
+    "contact": "Steve Drennan",
+    "email": "steve.drennan@premierbec.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "The MXY Group, LLC (HUB-Kimley Horn Mentee)",
+    "contact": "Emily Dondzila",
+    "email": "emily@themxygroup.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The Structural Alliance",
+    "contact": "Jason Muhsmann",
+    "email": "jmuhsmann@tsa-eng.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The Wallace Group, A CP&Y Company",
+    "contact": "no current contact",
+    "email": "cpymarketing@cpyi.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The Wallace Group, A CP&Y Company",
+    "contact": "no current contact",
+    "email": "cpymarketing@cpyi.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "The Wallace Group, A CP&Y Company",
+    "contact": "no current contact",
+    "email": "cpymarketing@cpyi.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Thornton Thomasetti",
+    "contact": "Alan Matuszak, P.E., S.E. | Vice President",
+    "email": "amatuszak@thorntontomasetti.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Tolunay Wong Engineering",
+    "contact": "David Barreiro",
+    "email": "dbarreiro@tweinc.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Tolunay Wong Engineering",
+    "contact": "David Barreiro",
+    "email": "dbarreiro@tweinc.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Tom Ellis, RAS",
+    "contact": "Tom Ellis",
+    "email": "tomellis1@me.com",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Traffic Engineers, Inc.",
+    "contact": "Nick Killian, Senior Associate",
+    "email": "nick.killian@teiconnects.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "True North Consulting Group, LLC",
+    "contact": "Jon Martin",
+    "email": "jon.martin@tncg.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "True North Consulting Group, LLC",
+    "contact": "Jon Martin",
+    "email": "jon.martin@tncg.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "UES",
+    "contact": "Adam Heiman, P.E., Tony Janish, P.E., Brian Hoyt, P.E.",
+    "email": "aheiman@teamues.com; tjanish@teamues.com; bhoyt@teamues.com",
+    "service": "CME",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "UES",
+    "contact": "Adam Heiman, P.E., Tony Janish, P.E., Brian Hoyt, P.E.",
+    "email": "aheiman@teamues.com; tjanish@teamues.com; bhoyt@teamues.com",
+    "service": "Geotech",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "United Civil Design Group",
+    "contact": "Kevin Brazelton, Principal",
+    "email": "kevin.brazelton@UnitedCivil.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Valley Quest (CLASP Companies LLC)",
+    "contact": "Andrew Cousins, President/Principal",
+    "email": "andrew@vq-design.com",
+    "service": "Landscape/Irrigation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Vermeulens",
+    "contact": "James Vermeulen",
+    "email": "marketing@vermeulens.com",
+    "service": "Cost Estimating",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Videotex Systems, Inc.",
+    "contact": "Joe Dempsey",
+    "email": "dempsey@videotexsystems.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Walker Partners, LLC",
+    "contact": "Jacob Bell",
+    "email": "jbell@walkerpartners.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Walker Partners, LLC",
+    "contact": "Jacob Bell",
+    "email": "jbell@walkerpartners.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Walker Partners, LLC",
+    "contact": "Jacob Bell",
+    "email": "jbell@walkerpartners.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Walter P Moore and Associates, Inc.",
+    "contact": "Susan Turrieta",
+    "email": "sturrieta@walterpmoore.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Walter P Moore and Associates, Inc.",
+    "contact": "Susan Turrieta",
+    "email": "sturrieta@walterpmoore.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Water Technology Inc.",
+    "contact": "Dean Mueller, Project Manager",
+    "email": "dmueller@watertechnologyinc.com",
+    "service": "Aquatic",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WD Engineering",
+    "contact": "Will Wilkinson",
+    "email": "will@wdengineering.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WDG Architecture, PLLC",
+    "contact": "Bob Keane, Principle",
+    "email": "bkeane@wdgarch.com",
+    "service": "Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "West Belt Surveying, Inc.",
+    "contact": "Monica Morgan, Admin Asst",
+    "email": "MonicaM@westbeltsurveying.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Traffic/Transportation",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Hydrolics & Hydrology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Westwood Professional Services, Inc.",
+    "contact": "Carlo A. Andreani",
+    "email": "carlo.andreani@westwoodps.com",
+    "service": "Construction Engineering & Inspection (CE&I)",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WGA (Ward, Getz & Associates)",
+    "contact": "Tyler Ray",
+    "email": "tray@wga-llc.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WGA (Ward, Getz & Associates)",
+    "contact": "Tyler Ray",
+    "email": "tray@wga-llc.com",
+    "service": "Survey",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WGA (Ward, Getz & Associates)",
+    "contact": "Brady O'Neal",
+    "email": "boneal@wga-ll.com",
+    "service": "Environmental",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WGA (Ward, Getz & Associates)",
+    "contact": "Anser Imam",
+    "email": "aimam@wga-ll.com",
+    "service": "Hydrolics & Hydrology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wharry Engineering",
+    "contact": "Billy Shedd",
+    "email": "bshedd@wharrytexas.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Winning Way Services, Inc.",
+    "contact": "Bill Winning",
+    "email": "bill@winningway.net",
+    "service": "ADA Review",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Roof/Envelope",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Fire Protection",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principal",
+    "email": "mlee@wje.com",
+    "service": "Structural",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Forensic Geo Engineering",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Forensic Architecture",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wiss, Janney, Elstner Associates, Inc.",
+    "contact": "Michael Lee, Principle",
+    "email": "mlee@wje.com",
+    "service": "Forensic Engineering",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WJHW",
+    "contact": "Rene Garza, Principle",
+    "email": "rgarza@wjhw.com",
+    "service": "Security",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WJHW",
+    "contact": "Rene Garza, Principle",
+    "email": "rgarza@wjhw.com",
+    "service": "Theatre",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WJHW",
+    "contact": "Rene Garza, Principle",
+    "email": "rgarza@wjhw.com",
+    "service": "Technology",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WJHW",
+    "contact": "Rene Garza, Principle",
+    "email": "rgarza@wjhw.com",
+    "service": "Acoustical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WJHW",
+    "contact": "Rene Garza, Principle",
+    "email": "rgarza@wjhw.com",
+    "service": "Audio/Visual",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "Wong & Associates, Inc.",
+    "contact": "Ed Wong, Owner",
+    "email": "Ezwong@aol.com",
+    "service": "Landscape",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "WWD Engineering, Inc.",
+    "contact": "Erin Banks, President",
+    "email": "erin.banks@wwdengineering.net",
+    "service": "Civil",
+    "regions": []
+  },
+  {
+    "HUB": "Yes",
+    "firm": "Yaggi Engineering, Inc. (HUB)",
+    "contact": "Yaggi, Tim",
+    "email": "tim@yaggiengineering.com",
+    "service": "Electrical",
+    "regions": []
+  },
+  {
+    "HUB": "",
+    "firm": "ZZ Consulting",
+    "contact": "Chris Zweifel, Owner",
+    "email": "chris@zzconsulting.com",
+    "service": "Structural (Dome)",
+    "regions": []
+  }
+]
