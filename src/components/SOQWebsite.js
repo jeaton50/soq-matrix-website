@@ -31,7 +31,7 @@ const SOQWebsite = () => {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newConsultant, setNewConsultant] = useState({
-    hub: '',
+    hub: false,
     firm: '',
     contact: '',
     email: '',
@@ -84,7 +84,7 @@ const SOQWebsite = () => {
 
   const resetNewConsultantForm = () => {
     setNewConsultant({
-      hub: '',
+      hub: false,
       firm: '',
       contact: '',
       email: '',
@@ -97,7 +97,7 @@ const SOQWebsite = () => {
   const startEditConsultant = (consultant) => {
     setEditingConsultant({
       ...consultant,
-      hub: consultant.hub || '',
+      hub: consultant.hub || false,
       regions: [...(consultant.regions || [])]
     });
     setShowEditForm(true);
@@ -110,8 +110,8 @@ const SOQWebsite = () => {
 
   // Add Consultant
   const handleAddConsultant = async () => {
-    if (!newConsultant.hub || !newConsultant.firm || !newConsultant.contact || !newConsultant.email || !newConsultant.service) {
-      alert('Please fill in all required fields (HUB, Firm, Contact, Email, Service)');
+    if (!newConsultant.firm || !newConsultant.contact || !newConsultant.email || !newConsultant.service) {
+      alert('Please fill in all required fields (Firm, Contact, Email, Service)');
       return;
     }
     if (newConsultant.regions.length === 0) {
@@ -134,8 +134,8 @@ const SOQWebsite = () => {
 
   // Update Consultant
   const handleUpdateConsultant = async () => {
-    if (!editingConsultant.hub || !editingConsultant.firm || !editingConsultant.contact || !editingConsultant.email || !editingConsultant.service) {
-      alert('Please fill in all required fields (HUB, Firm, Contact, Email, Service)');
+    if (!editingConsultant.firm || !editingConsultant.contact || !editingConsultant.email || !editingConsultant.service) {
+      alert('Please fill in all required fields (Firm, Contact, Email, Service)');
       return;
     }
     if (editingConsultant.regions.length === 0) {
@@ -218,8 +218,7 @@ const SOQWebsite = () => {
         consultant.firm.toLowerCase().includes(searchTerm.toLowerCase()) ||
         consultant.contact.toLowerCase().includes(searchTerm.toLowerCase()) ||
         consultant.service.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        consultant.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (consultant.hub && consultant.hub.toLowerCase().includes(searchTerm.toLowerCase()));
+        consultant.email.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesService = selectedService === '' || consultant.service === selectedService;
       const matchesRegion = selectedRegion === '' || (consultant.regions || []).includes(selectedRegion);
       const matchesFavorites = !showFavoritesOnly || favorites.has(consultant.id);
@@ -285,7 +284,7 @@ const SOQWebsite = () => {
 
     const dataToExport = filteredConsultants.map(consultant => {
       const row = {
-        'HUB': consultant.hub || '',
+        'HUB': consultant.hub ? 'Yes' : '',
         'Consultant Firm': consultant.firm,
         'Corporate Point of Contact': consultant.contact,
         'CPOC Email': consultant.email,
@@ -332,7 +331,7 @@ const SOQWebsite = () => {
   // Export contacts only (simplified)
   const exportContacts = () => {
     const dataToExport = filteredConsultants.map(consultant => ({
-      'HUB': consultant.hub || '',
+      'HUB': consultant.hub ? 'Yes' : '',
       'Consultant Firm': consultant.firm,
       'Corporate Point of Contact': consultant.contact,
       'CPOC Email': consultant.email,
@@ -542,7 +541,7 @@ const SOQWebsite = () => {
               <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
               <input
                 type="text"
-                placeholder="Search firms, contacts, services, emails, or HUB..."
+                placeholder="Search firms, contacts, services, or emails..."
                 className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700"
                 value={searchTerm}
                 onChange={(e) => {
@@ -763,7 +762,7 @@ const SOQWebsite = () => {
                         <tbody className="bg-white divide-y divide-gray-200">
                           {importPreview.slice(0, 10).map((item, idx) => (
                             <tr key={idx}>
-                              <td className="px-4 py-2 text-sm text-gray-900">{item.hub || '-'}</td>
+                              <td className="px-4 py-2 text-sm text-gray-900">{item.hub ? 'Yes' : 'No'}</td>
                               <td className="px-4 py-2 text-sm text-gray-900">{item.firm}</td>
                               <td className="px-4 py-2 text-sm text-gray-900">{item.contact}</td>
                               <td className="px-4 py-2 text-sm text-gray-600">{item.email}</td>
@@ -803,8 +802,9 @@ const SOQWebsite = () => {
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                   <h4 className="font-semibold text-blue-900 mb-2">Excel Format Requirements:</h4>
                   <ul className="text-sm text-blue-800 space-y-1">
-                    <li>• Required columns: <strong>HUB, Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline</strong></li>
+                    <li>• Required columns: <strong>Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline</strong></li>
                     <li>• Optional column: <strong>Phone</strong></li>
+                    <li>• HUB column: Mark with "Yes" to indicate HUB certification (case-insensitive)</li>
                     <li>• Region columns: Mark with "X" or any value to indicate coverage (ESC 1, ESC 2, etc.)</li>
                     <li>• All ESC regions and Higher Ed locations are supported</li>
                   </ul>
@@ -861,17 +861,17 @@ const SOQWebsite = () => {
                   
                   {/* HUB */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      HUB <span className="text-red-500">*</span>
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editingConsultant.hub || false}
+                        onChange={(e) => setEditingConsultant(prev => ({ ...prev, hub: e.target.checked }))}
+                        className="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      />
+                      <span className="text-sm font-medium text-gray-700">
+                        HUB Certified
+                      </span>
                     </label>
-                    <input
-                      type="text"
-                      value={editingConsultant.hub || ''}
-                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, hub: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Enter HUB"
-                      required
-                    />
                   </div>
 
                   {/* Firm Name */}
@@ -1069,17 +1069,17 @@ const SOQWebsite = () => {
                   
                   {/* HUB */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      HUB <span className="text-red-500">*</span>
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={newConsultant.hub}
+                        onChange={(e) => setNewConsultant(prev => ({ ...prev, hub: e.target.checked }))}
+                        className="w-4 h-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                      />
+                      <span className="text-sm font-medium text-gray-700">
+                        HUB Certified
+                      </span>
                     </label>
-                    <input
-                      type="text"
-                      value={newConsultant.hub}
-                      onChange={(e) => setNewConsultant(prev => ({ ...prev, hub: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                      placeholder="Enter HUB"
-                      required
-                    />
                   </div>
 
                   {/* Firm Name */}
@@ -1256,8 +1256,8 @@ const SOQWebsite = () => {
                   </div>
                   {consultant.hub && (
                     <div className="mb-2">
-                      <span className="inline-block bg-indigo-100 text-indigo-800 text-xs font-medium px-2 py-1 rounded">
-                        HUB: {consultant.hub}
+                      <span className="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">
+                        HUB Certified
                       </span>
                     </div>
                   )}
@@ -1360,8 +1360,8 @@ const SOQWebsite = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {consultant.hub ? (
-                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800">
-                            {consultant.hub}
+                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                            HUB
                           </span>
                         ) : (
                           <span className="text-sm text-gray-400">-</span>
