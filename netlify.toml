@@ -1,0 +1,7 @@
+# Create the file
+echo [build] > netlify.toml
+echo   command = "npm run build" >> netlify.toml
+echo   publish = "build" >> netlify.toml
+echo. >> netlify.toml
+echo [build.environment] >> netlify.toml
+echo   NODE_VERSION = "18" >> netlify.toml
