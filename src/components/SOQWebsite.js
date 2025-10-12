@@ -54,7 +54,7 @@ const SOQWebsite = () => {
 
   // Load favorites from localStorage (favorites stay local per user)
   useEffect(() => {
-    const savedFavorites = localStorage.getItem('huckabee-favorites');
+    const savedFavorites = localStorage.getItem('favorites');
     if (savedFavorites) {
       setFavorites(new Set(JSON.parse(savedFavorites)));
     }
@@ -62,7 +62,7 @@ const SOQWebsite = () => {
 
   // Save favorites to localStorage whenever favorites change
   useEffect(() => {
-    localStorage.setItem('huckabee-favorites', JSON.stringify(Array.from(favorites)));
+    localStorage.setItem('favorites', JSON.stringify(Array.from(favorites)));
   }, [favorites]);
 
   const loadData = async () => {
@@ -283,7 +283,7 @@ const SOQWebsite = () => {
     ];
     XLSX.utils.book_append_sheet(wb, ws, 'Consultants');
     const timestamp = new Date().toISOString().split('T')[0];
-    const filename = `HUCKABEE_Consultants_${timestamp}.xlsx`;
+    const filename = `Consultants_${timestamp}.xlsx`;
     XLSX.writeFile(wb, filename);
   };
 
@@ -1102,7 +1102,7 @@ const SOQWebsite = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-lg font-semibold mb-4">HUCKABEE Partnership Program</h3>
+              <h3 className="text-lg font-semibold mb-4">Consultant Partnership Program-Education</h3>
               <p className="text-gray-300 text-sm">
                 Connecting educational institutions with qualified consultants across Texas and beyond.
               </p>
@@ -1126,7 +1126,7 @@ const SOQWebsite = () => {
             </div>
           </div>
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
-            <p>© 2025 HUCKABEE Consultant Partnership Program. All rights reserved.</p>
+            <p>© 2025 Consultant Partnership Program-Education. All rights reserved.</p>
           </div>
         </div>
       </footer>
