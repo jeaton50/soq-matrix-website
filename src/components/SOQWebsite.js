@@ -31,6 +31,7 @@ const SOQWebsite = () => {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newConsultant, setNewConsultant] = useState({
+    hub: '',
     firm: '',
     contact: '',
     email: '',
@@ -44,6 +45,10 @@ const SOQWebsite = () => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [consultantToDelete, setConsultantToDelete] = useState(null);
   const [showAdmin, setShowAdmin] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
+  const [importFile, setImportFile] = useState(null);
+  const [importPreview, setImportPreview] = useState([]);
+  const [importStats, setImportStats] = useState({ total: 0, duplicates: 0, valid: 0 });
 
   const itemsPerPage = 20;
 
@@ -54,7 +59,7 @@ const SOQWebsite = () => {
 
   // Load favorites from localStorage (favorites stay local per user)
   useEffect(() => {
-    const savedFavorites = localStorage.getItem('favorites');
+    const savedFavorites = localStorage.getItem('huckabee-favorites');
     if (savedFavorites) {
       setFavorites(new Set(JSON.parse(savedFavorites)));
     }
@@ -62,7 +67,7 @@ const SOQWebsite = () => {
 
   // Save favorites to localStorage whenever favorites change
   useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(Array.from(favorites)));
+    localStorage.setItem('huckabee-favorites', JSON.stringify(Array.from(favorites)));
   }, [favorites]);
 
   const loadData = async () => {
@@ -79,6 +84,7 @@ const SOQWebsite = () => {
 
   const resetNewConsultantForm = () => {
     setNewConsultant({
+      hub: '',
       firm: '',
       contact: '',
       email: '',
@@ -91,6 +97,7 @@ const SOQWebsite = () => {
   const startEditConsultant = (consultant) => {
     setEditingConsultant({
       ...consultant,
+      hub: consultant.hub || '',
       regions: [...(consultant.regions || [])]
     });
     setShowEditForm(true);
@@ -211,7 +218,8 @@ const SOQWebsite = () => {
         consultant.firm.toLowerCase().includes(searchTerm.toLowerCase()) ||
         consultant.contact.toLowerCase().includes(searchTerm.toLowerCase()) ||
         consultant.service.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        consultant.email.toLowerCase().includes(searchTerm.toLowerCase());
+        consultant.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (consultant.hub && consultant.hub.toLowerCase().includes(searchTerm.toLowerCase()));
       const matchesService = selectedService === '' || consultant.service === selectedService;
       const matchesRegion = selectedRegion === '' || (consultant.regions || []).includes(selectedRegion);
       const matchesFavorites = !showFavoritesOnly || favorites.has(consultant.id);
@@ -264,9 +272,10 @@ const SOQWebsite = () => {
     }
   };
 
-  // Export to Excel
+  // Export full data to Excel
   const exportData = () => {
     const dataToExport = filteredConsultants.map(consultant => ({
+      'HUB': consultant.hub || '',
       'Firm': consultant.firm,
       'Contact': consultant.contact,
       'Email': consultant.email,
@@ -279,12 +288,133 @@ const SOQWebsite = () => {
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(dataToExport);
     ws['!cols'] = [
-      { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }, { wch: 50 }, { wch: 12 }, { wch: 10 }
+      { wch: 15 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }, { wch: 50 }, { wch: 12 }, { wch: 10 }
     ];
     XLSX.utils.book_append_sheet(wb, ws, 'Consultants');
     const timestamp = new Date().toISOString().split('T')[0];
-    const filename = `Consultants_${timestamp}.xlsx`;
+    const filename = `HUCKABEE_Consultants_${timestamp}.xlsx`;
     XLSX.writeFile(wb, filename);
+  };
+
+  // Export contacts only (simplified)
+  const exportContacts = () => {
+    const dataToExport = filteredConsultants.map(consultant => ({
+      'HUB': consultant.hub || '',
+      'Firm': consultant.firm,
+      'Contact Person': consultant.contact,
+      'Email': consultant.email,
+      'Phone': consultant.phone || ''
+    }));
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(dataToExport);
+    ws['!cols'] = [
+      { wch: 15 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }
+    ];
+    XLSX.utils.book_append_sheet(wb, ws, 'Contacts');
+    const timestamp = new Date().toISOString().split('T')[0];
+    const filename = `HUCKABEE_Contacts_${timestamp}.xlsx`;
+    XLSX.writeFile(wb, filename);
+  };
+
+  // Handle Excel file selection for import
+  const handleFileSelect = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setImportFile(file);
+    setOperationLoading(true);
+
+    try {
+      const data = await file.arrayBuffer();
+      const workbook = XLSX.read(data);
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+      // Process and validate import data
+      const processedData = jsonData.map((row, index) => ({
+        hub: row.HUB || row.Hub || row.hub || '',
+        firm: row.Firm || row.firm || '',
+        contact: row.Contact || row['Contact Person'] || row.contact || '',
+        email: row.Email || row.email || '',
+        phone: row.Phone || row.phone || '',
+        service: row.Service || row['Service/Discipline'] || row.service || '',
+        regions: row.Regions || row.regions 
+          ? (typeof row.Regions === 'string' || typeof row.regions === 'string'
+              ? (row.Regions || row.regions).split(',').map(r => r.trim()).filter(r => r)
+              : [])
+          : [],
+        rowNumber: index + 2 // Excel row number (accounting for header)
+      }));
+
+      // Check for duplicates against existing consultants
+      const existingEmails = new Set(consultants.map(c => c.email.toLowerCase()));
+      const validData = [];
+      const duplicates = [];
+
+      processedData.forEach(item => {
+        if (!item.firm || !item.contact || !item.email || !item.service) {
+          // Skip invalid rows
+          return;
+        }
+        if (existingEmails.has(item.email.toLowerCase())) {
+          duplicates.push(item);
+        } else {
+          validData.push(item);
+        }
+      });
+
+      setImportPreview(validData);
+      setImportStats({
+        total: processedData.length,
+        duplicates: duplicates.length,
+        valid: validData.length
+      });
+      
+      setShowImportModal(true);
+    } catch (error) {
+      alert('Error reading Excel file. Please ensure it has the correct format with columns: Firm, Contact, Email, Phone (optional), Service, Regions');
+    } finally {
+      setOperationLoading(false);
+    }
+  };
+
+  // Execute bulk import
+  const executeBulkImport = async () => {
+    if (importPreview.length === 0) {
+      alert('No valid data to import');
+      return;
+    }
+
+    setOperationLoading(true);
+    let successCount = 0;
+    let errorCount = 0;
+
+    try {
+      for (const consultant of importPreview) {
+        try {
+          await addConsultant(consultant);
+          successCount++;
+        } catch (error) {
+          errorCount++;
+          console.error(`Failed to import ${consultant.firm}:`, error);
+        }
+      }
+
+      // Reload data
+      await loadData();
+      
+      alert(`Import complete!\n✅ Successfully imported: ${successCount}\n❌ Failed: ${errorCount}\n⚠️ Duplicates skipped: ${importStats.duplicates}`);
+      
+      // Reset import state
+      setShowImportModal(false);
+      setImportFile(null);
+      setImportPreview([]);
+      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+    } catch (error) {
+      alert('Import failed. Please try again.');
+    } finally {
+      setOperationLoading(false);
+    }
   };
 
   if (loading) {
@@ -305,7 +435,7 @@ const SOQWebsite = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-2">
-               Consultant Partnership Program - Education
+              Huckabee - Texas Consultant Partnership Program
             </h1>
             <p className="text-xl text-gray-600 mb-4">Active Consultants SOQ Interest Matrix</p>
 
@@ -319,7 +449,7 @@ const SOQWebsite = () => {
             </div>
 
             {showAdmin && (
-              <div className="mb-4">
+              <div className="mb-4 flex justify-center">
                 <button
                   onClick={loadData}
                   disabled={operationLoading}
@@ -362,7 +492,7 @@ const SOQWebsite = () => {
               <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
               <input
                 type="text"
-                placeholder="Search firms, contacts, services, or emails..."
+                placeholder="Search firms, contacts, services, emails, or HUB..."
                 className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700"
                 value={searchTerm}
                 onChange={(e) => {
@@ -372,7 +502,7 @@ const SOQWebsite = () => {
               />
             </div>
 
-            <div className="flex space-x-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className="flex items-center px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md"
@@ -408,13 +538,33 @@ const SOQWebsite = () => {
               </button>
 
               <button
+                onClick={exportContacts}
+                disabled={filteredConsultants.length === 0}
+                className="flex items-center px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Export Contacts
+              </button>
+
+              <button
                 onClick={exportData}
                 disabled={filteredConsultants.length === 0}
                 className="flex items-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download className="w-4 h-4 mr-2" />
-                Export to Excel
+                Export Full Data
               </button>
+
+              <label className="flex items-center px-4 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors shadow-md cursor-pointer">
+                <input
+                  type="file"
+                  accept=".xlsx,.xls"
+                  onChange={handleFileSelect}
+                  className="hidden"
+                />
+                <Download className="w-4 h-4 mr-2 rotate-180" />
+                Import from Excel
+              </label>
             </div>
           </div>
 
@@ -506,6 +656,137 @@ const SOQWebsite = () => {
           )}
         </div>
 
+        {/* Import Modal */}
+        {showImportModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    Import Consultants from Excel
+                  </h2>
+                  <button
+                    onClick={() => {
+                      setShowImportModal(false);
+                      setImportFile(null);
+                      setImportPreview([]);
+                      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+                    }}
+                    className="text-gray-400 hover:text-gray-600"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                {/* Import Statistics */}
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <div className="text-2xl font-bold text-blue-700">{importStats.total}</div>
+                    <div className="text-sm text-blue-600">Total Rows</div>
+                  </div>
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <div className="text-2xl font-bold text-green-700">{importStats.valid}</div>
+                    <div className="text-sm text-green-600">Ready to Import</div>
+                  </div>
+                  <div className="bg-yellow-50 p-4 rounded-lg">
+                    <div className="text-2xl font-bold text-yellow-700">{importStats.duplicates}</div>
+                    <div className="text-sm text-yellow-600">Duplicates (Skipped)</div>
+                  </div>
+                </div>
+
+                {/* Preview Table */}
+                {importPreview.length > 0 && (
+                  <>
+                    <h3 className="text-lg font-semibold mb-3">Preview - First 10 Consultants</h3>
+                    <div className="overflow-x-auto mb-6 border border-gray-200 rounded-lg">
+                      <table className="min-w-full divide-y divide-gray-200">
+                        <thead className="bg-gray-50">
+                          <tr>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">HUB</th>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Firm</th>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Service</th>
+                            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Regions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="bg-white divide-y divide-gray-200">
+                          {importPreview.slice(0, 10).map((item, idx) => (
+                            <tr key={idx}>
+                              <td className="px-4 py-2 text-sm text-gray-900">{item.hub || '-'}</td>
+                              <td className="px-4 py-2 text-sm text-gray-900">{item.firm}</td>
+                              <td className="px-4 py-2 text-sm text-gray-900">{item.contact}</td>
+                              <td className="px-4 py-2 text-sm text-gray-600">{item.email}</td>
+                              <td className="px-4 py-2 text-sm">
+                                <span className="inline-flex px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
+                                  {item.service}
+                                </span>
+                              </td>
+                              <td className="px-4 py-2 text-sm text-gray-600">{item.regions.length} regions</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {importPreview.length > 10 && (
+                      <p className="text-sm text-gray-500 mb-4">
+                        ...and {importPreview.length - 10} more consultants
+                      </p>
+                    )}
+                  </>
+                )}
+
+                {/* Warning Messages */}
+                {importStats.duplicates > 0 && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                    <div className="flex">
+                      <AlertCircle className="w-5 h-5 text-yellow-600 mr-2 flex-shrink-0" />
+                      <div className="text-sm text-yellow-800">
+                        <strong>{importStats.duplicates} duplicate(s) detected</strong> and will be skipped. 
+                        Duplicates are identified by matching email addresses.
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Import Instructions */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                  <h4 className="font-semibold text-blue-900 mb-2">Excel Format Requirements:</h4>
+                  <ul className="text-sm text-blue-800 space-y-1">
+                    <li>• Required columns: <strong>Firm, Contact, Email, Service</strong></li>
+                    <li>• Optional columns: <strong>HUB, Phone</strong></li>
+                    <li>• Regions column: Comma-separated list (e.g., "ESC 1, ESC 2, ESC 3")</li>
+                    <li>• Column names are case-insensitive</li>
+                  </ul>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex justify-end space-x-3">
+                  <button
+                    onClick={() => {
+                      setShowImportModal(false);
+                      setImportFile(null);
+                      setImportPreview([]);
+                      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+                    }}
+                    className="px-6 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={executeBulkImport}
+                    disabled={operationLoading || importPreview.length === 0}
+                    className="flex items-center px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Download className="w-4 h-4 mr-2 rotate-180" />
+                    {operationLoading ? 'Importing...' : `Import ${importPreview.length} Consultants`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Edit Consultant Modal */}
         {showEditForm && editingConsultant && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -528,6 +809,20 @@ const SOQWebsite = () => {
                   handleUpdateConsultant();
                 }} className="space-y-4">
                   
+                  {/* HUB */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      HUB
+                    </label>
+                    <input
+                      type="text"
+                      value={editingConsultant.hub || ''}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, hub: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      placeholder="Enter HUB (optional)"
+                    />
+                  </div>
+
                   {/* Firm Name */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -721,6 +1016,20 @@ const SOQWebsite = () => {
                   handleAddConsultant();
                 }} className="space-y-4">
                   
+                  {/* HUB */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      HUB
+                    </label>
+                    <input
+                      type="text"
+                      value={newConsultant.hub}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, hub: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      placeholder="Enter HUB (optional)"
+                    />
+                  </div>
+
                   {/* Firm Name */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -859,7 +1168,6 @@ const SOQWebsite = () => {
                 favorites.has(consultant.id) ? 'border-red-200 bg-red-50' : 'border-gray-100'
               }`}>
                 <div className="absolute top-4 right-4 flex space-x-1">
-                  {/* Edit button */}
                   <button
                     onClick={() => startEditConsultant(consultant)}
                     className="p-2 rounded-full text-gray-300 group-hover:text-blue-500 hover:bg-blue-100 transition-all duration-200"
@@ -867,7 +1175,6 @@ const SOQWebsite = () => {
                   >
                     <Edit className="w-4 h-4" />
                   </button>
-                  {/* Delete button */}
                   <button
                     onClick={() => {
                       setConsultantToDelete(consultant);
@@ -895,6 +1202,13 @@ const SOQWebsite = () => {
                   <div className="flex items-center mb-2">
                     <h3 className="text-lg font-semibold text-gray-900 pr-24">{consultant.firm}</h3>
                   </div>
+                  {consultant.hub && (
+                    <div className="mb-2">
+                      <span className="inline-block bg-indigo-100 text-indigo-800 text-xs font-medium px-2 py-1 rounded">
+                        HUB: {consultant.hub}
+                      </span>
+                    </div>
+                  )}
                   <div className="space-y-2">
                     <div className="flex items-center text-gray-600">
                       <Users className="w-4 h-4 mr-2 flex-shrink-0" />
@@ -948,6 +1262,7 @@ const SOQWebsite = () => {
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">HUB</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Firm</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
@@ -961,7 +1276,6 @@ const SOQWebsite = () => {
                     <tr key={consultant.id} className={`hover:bg-gray-50 ${favorites.has(consultant.id) ? 'bg-red-50' : ''}`}>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex space-x-2">
-                          {/* Edit button */}
                           <button
                             onClick={() => startEditConsultant(consultant)}
                             className="p-1 rounded-full text-gray-400 hover:text-blue-500 hover:bg-blue-100 transition-colors"
@@ -969,7 +1283,6 @@ const SOQWebsite = () => {
                           >
                             <Edit className="w-4 h-4" />
                           </button>
-                          {/* Delete button */}
                           <button
                             onClick={() => {
                               setConsultantToDelete(consultant);
@@ -994,9 +1307,16 @@ const SOQWebsite = () => {
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center">
-                          <div className="text-sm font-medium text-gray-900">{consultant.firm}</div>
-                        </div>
+                        {consultant.hub ? (
+                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800">
+                            {consultant.hub}
+                          </span>
+                        ) : (
+                          <span className="text-sm text-gray-400">-</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm font-medium text-gray-900">{consultant.firm}</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="text-sm text-gray-900">{consultant.contact}</div>
@@ -1102,7 +1422,7 @@ const SOQWebsite = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-lg font-semibold mb-4">Consultant Partnership Program-Education</h3>
+              <h3 className="text-lg font-semibold mb-4">HUCKABEE Partnership Program</h3>
               <p className="text-gray-300 text-sm">
                 Connecting educational institutions with qualified consultants across Texas and beyond.
               </p>
@@ -1126,7 +1446,7 @@ const SOQWebsite = () => {
             </div>
           </div>
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
-            <p>© 2025 Consultant Partnership Program-Education. All rights reserved.</p>
+            <p>© 2025 HUCKABEE Consultant Partnership Program. All rights reserved.</p>
           </div>
         </div>
       </footer>
