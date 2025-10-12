@@ -3,12 +3,15 @@ import {
   Search, Filter, MapPin, Mail, Building, Users, ChevronDown, ChevronUp, Download, FileText, Heart, Plus, X, Save, Phone, Edit, Trash2, AlertCircle, RefreshCw
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
-import {
-  getConsultants,
-  addConsultant,
-  updateConsultant,
-  deleteConsultant,
-} from '../lib/api'; // Adjust path as needed
+import { 
+  getConsultants, 
+  addConsultant, 
+  updateConsultant, 
+  deleteConsultant, 
+  subscribeToConsultants, 
+  migrateLocalStorageData,
+  getDatabaseStatus 
+} from '../lib/database';./lib/api'; // Adjust path as needed
 
 const sortConsultantsByFirm = (arr) =>
   arr.slice().sort((a, b) =>
