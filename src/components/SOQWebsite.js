@@ -11,7 +11,7 @@ import {
   subscribeToConsultants, 
   migrateLocalStorageData,
   getDatabaseStatus 
-} from '../lib/database';./lib/api'; // Adjust path as needed
+} from '../lib/database';
 
 const sortConsultantsByFirm = (arr) =>
   arr.slice().sort((a, b) =>
