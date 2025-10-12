@@ -110,8 +110,8 @@ const SOQWebsite = () => {
 
   // Add Consultant
   const handleAddConsultant = async () => {
-    if (!newConsultant.firm || !newConsultant.contact || !newConsultant.email || !newConsultant.service) {
-      alert('Please fill in all required fields (Firm, Contact, Email, Service)');
+    if (!newConsultant.hub || !newConsultant.firm || !newConsultant.contact || !newConsultant.email || !newConsultant.service) {
+      alert('Please fill in all required fields (HUB, Firm, Contact, Email, Service)');
       return;
     }
     if (newConsultant.regions.length === 0) {
@@ -134,8 +134,8 @@ const SOQWebsite = () => {
 
   // Update Consultant
   const handleUpdateConsultant = async () => {
-    if (!editingConsultant.firm || !editingConsultant.contact || !editingConsultant.email || !editingConsultant.service) {
-      alert('Please fill in all required fields (Firm, Contact, Email, Service)');
+    if (!editingConsultant.hub || !editingConsultant.firm || !editingConsultant.contact || !editingConsultant.email || !editingConsultant.service) {
+      alert('Please fill in all required fields (HUB, Firm, Contact, Email, Service)');
       return;
     }
     if (editingConsultant.regions.length === 0) {
@@ -274,22 +274,55 @@ const SOQWebsite = () => {
 
   // Export full data to Excel
   const exportData = () => {
-    const dataToExport = filteredConsultants.map(consultant => ({
-      'HUB': consultant.hub || '',
-      'Firm': consultant.firm,
-      'Contact': consultant.contact,
-      'Email': consultant.email,
-      'Phone': consultant.phone || '',
-      'Service': consultant.service,
-      'Regions': (consultant.regions || []).join(', '),
-      'Region Count': (consultant.regions || []).length,
-      'Favorite': favorites.has(consultant.id) ? 'Yes' : 'No'
-    }));
+    // Define all region columns
+    const regionColumns = [
+      'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
+      'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
+      'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
+      'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
+      'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
+    ];
+
+    const dataToExport = filteredConsultants.map(consultant => {
+      const row = {
+        'HUB': consultant.hub || '',
+        'Consultant Firm': consultant.firm,
+        'Corporate Point of Contact': consultant.contact,
+        'CPOC Email': consultant.email,
+        'Phone': consultant.phone || '',
+        'Service/ Discipline': consultant.service
+      };
+
+      // Add region columns with X marking covered regions
+      regionColumns.forEach(region => {
+        row[region] = (consultant.regions || []).includes(region) ? 'X' : '';
+      });
+
+      // Add summary columns
+      row['Region Count'] = (consultant.regions || []).length;
+      row['Favorite'] = favorites.has(consultant.id) ? 'Yes' : 'No';
+
+      return row;
+    });
+
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(dataToExport);
-    ws['!cols'] = [
-      { wch: 15 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }, { wch: 50 }, { wch: 12 }, { wch: 10 }
+    
+    // Set column widths
+    const colWidths = [
+      { wch: 10 }, // HUB
+      { wch: 40 }, // Consultant Firm
+      { wch: 25 }, // Corporate Point of Contact
+      { wch: 30 }, // CPOC Email
+      { wch: 18 }, // Phone
+      { wch: 20 }  // Service/ Discipline
     ];
+    // Add widths for region columns (smaller)
+    regionColumns.forEach(() => colWidths.push({ wch: 8 }));
+    // Add widths for summary columns
+    colWidths.push({ wch: 12 }, { wch: 10 });
+    
+    ws['!cols'] = colWidths;
     XLSX.utils.book_append_sheet(wb, ws, 'Consultants');
     const timestamp = new Date().toISOString().split('T')[0];
     const filename = `HUCKABEE_Consultants_${timestamp}.xlsx`;
@@ -300,15 +333,15 @@ const SOQWebsite = () => {
   const exportContacts = () => {
     const dataToExport = filteredConsultants.map(consultant => ({
       'HUB': consultant.hub || '',
-      'Firm': consultant.firm,
-      'Contact Person': consultant.contact,
-      'Email': consultant.email,
+      'Consultant Firm': consultant.firm,
+      'Corporate Point of Contact': consultant.contact,
+      'CPOC Email': consultant.email,
       'Phone': consultant.phone || ''
     }));
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(dataToExport);
     ws['!cols'] = [
-      { wch: 15 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }
+      { wch: 10 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }
     ];
     XLSX.utils.book_append_sheet(wb, ws, 'Contacts');
     const timestamp = new Date().toISOString().split('T')[0];
@@ -330,21 +363,38 @@ const SOQWebsite = () => {
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
       const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
+      // Define all possible region columns from the Excel
+      const regionColumns = [
+        'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
+        'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
+        'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
+        'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
+        'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
+      ];
+
       // Process and validate import data
-      const processedData = jsonData.map((row, index) => ({
-        hub: row.HUB || row.Hub || row.hub || '',
-        firm: row.Firm || row.firm || '',
-        contact: row.Contact || row['Contact Person'] || row.contact || '',
-        email: row.Email || row.email || '',
-        phone: row.Phone || row.phone || '',
-        service: row.Service || row['Service/Discipline'] || row.service || '',
-        regions: row.Regions || row.regions 
-          ? (typeof row.Regions === 'string' || typeof row.regions === 'string'
-              ? (row.Regions || row.regions).split(',').map(r => r.trim()).filter(r => r)
-              : [])
-          : [],
-        rowNumber: index + 2 // Excel row number (accounting for header)
-      }));
+      const processedData = jsonData.map((row, index) => {
+        // Extract basic fields
+        const consultant = {
+          hub: row.HUB || row.Hub || row.hub || '',
+          firm: row['Consultant Firm'] || row.Firm || row.firm || '',
+          contact: row['Corporate Point of Contact'] || row.Contact || row.contact || '',
+          email: row['CPOC Email'] || row.Email || row.email || '',
+          phone: row.Phone || row.phone || '',
+          service: row['Service/ Discipline'] || row.Service || row.service || '',
+          regions: [],
+          rowNumber: index + 2
+        };
+
+        // Check each region column - if it has any value (X, x, checkmark, etc.), include that region
+        regionColumns.forEach(region => {
+          if (row[region] && row[region].toString().trim() !== '') {
+            consultant.regions.push(region);
+          }
+        });
+
+        return consultant;
+      });
 
       // Check for duplicates against existing consultants
       const existingEmails = new Set(consultants.map(c => c.email.toLowerCase()));
@@ -352,8 +402,8 @@ const SOQWebsite = () => {
       const duplicates = [];
 
       processedData.forEach(item => {
-        if (!item.firm || !item.contact || !item.email || !item.service) {
-          // Skip invalid rows
+        if (!item.hub || !item.firm || !item.contact || !item.email || !item.service) {
+          // Skip invalid rows - all required fields must be present
           return;
         }
         if (existingEmails.has(item.email.toLowerCase())) {
@@ -372,7 +422,7 @@ const SOQWebsite = () => {
       
       setShowImportModal(true);
     } catch (error) {
-      alert('Error reading Excel file. Please ensure it has the correct format with columns: Firm, Contact, Email, Phone (optional), Service, Regions');
+      alert('Error reading Excel file. Please ensure it has the correct format with columns: Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline, and region columns (ESC 1, ESC 2, etc.)');
     } finally {
       setOperationLoading(false);
     }
@@ -753,10 +803,10 @@ const SOQWebsite = () => {
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                   <h4 className="font-semibold text-blue-900 mb-2">Excel Format Requirements:</h4>
                   <ul className="text-sm text-blue-800 space-y-1">
-                    <li>• Required columns: <strong>Firm, Contact, Email, Service</strong></li>
-                    <li>• Optional columns: <strong>HUB, Phone</strong></li>
-                    <li>• Regions column: Comma-separated list (e.g., "ESC 1, ESC 2, ESC 3")</li>
-                    <li>• Column names are case-insensitive</li>
+                    <li>• Required columns: <strong>HUB, Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline</strong></li>
+                    <li>• Optional column: <strong>Phone</strong></li>
+                    <li>• Region columns: Mark with "X" or any value to indicate coverage (ESC 1, ESC 2, etc.)</li>
+                    <li>• All ESC regions and Higher Ed locations are supported</li>
                   </ul>
                 </div>
 
@@ -812,14 +862,15 @@ const SOQWebsite = () => {
                   {/* HUB */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      HUB
+                      HUB <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       value={editingConsultant.hub || ''}
                       onChange={(e) => setEditingConsultant(prev => ({ ...prev, hub: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Enter HUB (optional)"
+                      placeholder="Enter HUB"
+                      required
                     />
                   </div>
 
@@ -871,7 +922,7 @@ const SOQWebsite = () => {
                   {/* Phone Number */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Phone Number
+                      Phone Number <span className="text-gray-500 text-xs">(optional)</span>
                     </label>
                     <input
                       type="tel"
@@ -1019,14 +1070,15 @@ const SOQWebsite = () => {
                   {/* HUB */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      HUB
+                      HUB <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       value={newConsultant.hub}
                       onChange={(e) => setNewConsultant(prev => ({ ...prev, hub: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                      placeholder="Enter HUB (optional)"
+                      placeholder="Enter HUB"
+                      required
                     />
                   </div>
 
@@ -1078,7 +1130,7 @@ const SOQWebsite = () => {
                   {/* Phone Number */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Phone Number
+                      Phone Number <span className="text-gray-500 text-xs">(optional)</span>
                     </label>
                     <input
                       type="tel"
