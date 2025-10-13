@@ -13,6 +13,20 @@ import {
   getDatabaseStatus 
 } from '../lib/database';
 
+// -----------------------
+// Shared constants/helpers
+// -----------------------
+const REGION_COLUMNS = [
+  'ESC 1','ESC 2','ESC 3','ESC 4 (H)','ESC 5','ESC 6','ESC 7','ESC 8',
+  'ESC 9','ESC 10 (D)','ESC 11 (FTW)','ESC 12 (W)','ESC 13 (A)','ESC 14',
+  'ESC 15','ESC 16','ESC 17','ESC 18','ESC 19','ESC 20',
+  'SA Austin','Austin Higher Ed','Dallas Higher Ed','Fort Worth Higher Ed',
+  'Houston Higher Ed','San Antonio Higher Ed','Colorado','California','Kentucky'
+];
+
+const norm = (v) => (v ?? '').toString().trim();
+const isYes = (v) => /^y(es)?|true|1$/i.test(norm(v));
+
 const sortConsultantsByFirm = (arr) =>
   arr.slice().sort((a, b) =>
     (a.firm || "").localeCompare(b.firm || "", undefined, { sensitivity: "base" })
@@ -273,15 +287,6 @@ const SOQWebsite = () => {
 
   // Export full data to Excel
   const exportData = () => {
-    // Define all region columns
-    const regionColumns = [
-      'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
-      'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
-      'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
-      'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
-      'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
-    ];
-
     const dataToExport = filteredConsultants.map(consultant => {
       const row = {
         'HUB': consultant.hub ? 'Yes' : '',
@@ -293,7 +298,7 @@ const SOQWebsite = () => {
       };
 
       // Add region columns with X marking covered regions
-      regionColumns.forEach(region => {
+      REGION_COLUMNS.forEach(region => {
         row[region] = (consultant.regions || []).includes(region) ? 'X' : '';
       });
 
@@ -317,7 +322,7 @@ const SOQWebsite = () => {
       { wch: 20 }  // Service/ Discipline
     ];
     // Add widths for region columns (smaller)
-    regionColumns.forEach(() => colWidths.push({ wch: 8 }));
+    REGION_COLUMNS.forEach(() => colWidths.push({ wch: 8 }));
     // Add widths for summary columns
     colWidths.push({ wch: 12 }, { wch: 10 });
     
@@ -348,7 +353,9 @@ const SOQWebsite = () => {
     XLSX.writeFile(wb, filename);
   };
 
-  // Handle Excel file selection for import
+  // -----------------------------------
+  // Excel Import (merged & fully wired)
+  // -----------------------------------
   const handleFileSelect = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -359,71 +366,74 @@ const SOQWebsite = () => {
     try {
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data);
-      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
-      // Define all possible region columns from the Excel
-      const regionColumns = [
-        'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
-        'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
-        'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
-        'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
-        'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
-      ];
+      // Use the first sheet by default
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      // Let XLSX infer headers; we’ll normalize below
+      const rows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
 
-      // Process and validate import data
-      const processedData = jsonData.map((row, index) => {
-        // Extract basic fields
-        const consultant = {
-          hub: row.HUB || row.Hub || row.hub || '',
-          firm: row['Consultant Firm'] || row.Firm || row.firm || '',
-          contact: row['Corporate Point of Contact'] || row.Contact || row.contact || '',
-          email: row['CPOC Email'] || row.Email || row.email || '',
-          phone: row.Phone || row.phone || '',
-          service: row['Service/ Discipline'] || row.Service || row.service || '',
-          regions: [],
-          rowNumber: index + 2
-        };
+      // Build a fast lookup of existing emails for duplicate detection
+      const existingEmails = new Set(consultants.map(c => norm(c.email).toLowerCase()));
 
-        // Check each region column - if it has any value (X, x, checkmark, etc.), include that region
-        regionColumns.forEach(region => {
-          if (row[region] && row[region].toString().trim() !== '') {
-            consultant.regions.push(region);
-          }
-        });
-
-        return consultant;
-      });
-
-      // Check for duplicates against existing consultants
-      const existingEmails = new Set(consultants.map(c => c.email.toLowerCase()));
       const validData = [];
       const duplicates = [];
+      let invalid = 0;
 
-      processedData.forEach(item => {
-        if (!item.hub || !item.firm || !item.contact || !item.email || !item.service) {
-          // Skip invalid rows - all required fields must be present
+      rows.forEach((row, index) => {
+        // Normalize core fields with reasonable fallbacks
+        const hub     = row.HUB ?? row.Hub ?? row.hub ?? '';
+        const firm    = row['Consultant Firm'] ?? row.Firm ?? row.firm ?? '';
+        const contact = row['Corporate Point of Contact'] ?? row.Contact ?? row.contact ?? '';
+        const email   = row['CPOC Email'] ?? row.Email ?? row.email ?? '';
+        const phone   = row.Phone ?? row.phone ?? '';
+        const service = row['Service/ Discipline'] ?? row.Service ?? row.service ?? '';
+
+        // Validate requireds
+        if (![firm, contact, email, service].every(v => norm(v) !== '')) {
+          invalid += 1;
+          // Optional: console detail to help debugging which row failed
+          console.warn(`Row ${index + 2} skipped: missing required field(s).`, { firm, contact, email, service });
           return;
         }
-        if (existingEmails.has(item.email.toLowerCase())) {
-          duplicates.push(item);
+
+        // Build regions from any non-empty mark in known columns
+        const regions = [];
+        REGION_COLUMNS.forEach((col) => {
+          const mark = row[col];
+          if (norm(mark) !== '') regions.push(col);
+        });
+
+        const candidate = {
+          hub: isYes(hub) || norm(hub).toLowerCase() === 'hub' || norm(hub).toLowerCase() === 'yes',
+          firm: norm(firm),
+          contact: norm(contact),
+          email: norm(email),
+          phone: norm(phone),
+          service: norm(service),
+          regions
+        };
+
+        // Duplicate by email (case-insensitive)
+        if (existingEmails.has(candidate.email.toLowerCase())) {
+          duplicates.push(candidate);
         } else {
-          validData.push(item);
+          validData.push(candidate);
         }
       });
 
       setImportPreview(validData);
       setImportStats({
-        total: processedData.length,
+        total: rows.length,
         duplicates: duplicates.length,
         valid: validData.length,
-        skipped: skippedCount
+        invalid
       });
-      
+
       setShowImportModal(true);
     } catch (error) {
       console.error('Excel import error:', error);
-      alert(`Error reading Excel file: ${error.message}\n\nDetails: ${error.toString()}\n\nPlease ensure the file is a valid .xlsx or .xls file.`);
+      alert(`Error reading Excel file: ${error.message}\n\nPlease ensure the file is a valid .xlsx or .xls file.`);
     } finally {
       setOperationLoading(false);
     }
@@ -454,7 +464,10 @@ const SOQWebsite = () => {
       // Reload data
       await loadData();
       
-      alert(`Import complete!\n✅ Successfully imported: ${successCount}\n❌ Failed: ${errorCount}\n⚠️ Duplicates skipped: ${importStats.duplicates}`);
+      alert(`Import complete!
+✅ Successfully imported: ${successCount}
+❌ Failed: ${errorCount}
+⚠️ Duplicates skipped (by email): ${importStats.duplicates}`);
       
       // Reset import state
       setShowImportModal(false);
