@@ -52,10 +52,12 @@ const SOQWebsite = () => {
 
   const itemsPerPage = 20;
 
+  // Initial load of data
   useEffect(() => {
     loadData();
   }, []);
 
+  // Load favorites from localStorage (favorites stay local per user)
   useEffect(() => {
     const savedFavorites = localStorage.getItem('huckabee-favorites');
     if (savedFavorites) {
@@ -63,6 +65,7 @@ const SOQWebsite = () => {
     }
   }, []);
 
+  // Save favorites to localStorage whenever favorites change
   useEffect(() => {
     localStorage.setItem('huckabee-favorites', JSON.stringify(Array.from(favorites)));
   }, [favorites]);
@@ -105,6 +108,7 @@ const SOQWebsite = () => {
     setShowEditForm(false);
   };
 
+  // Add Consultant
   const handleAddConsultant = async () => {
     if (!newConsultant.firm || !newConsultant.contact || !newConsultant.email || !newConsultant.service) {
       alert('Please fill in all required fields (Firm, Contact, Email, Service)');
@@ -128,6 +132,7 @@ const SOQWebsite = () => {
     }
   };
 
+  // Update Consultant
   const handleUpdateConsultant = async () => {
     if (!editingConsultant.firm || !editingConsultant.contact || !editingConsultant.email || !editingConsultant.service) {
       alert('Please fill in all required fields (Firm, Contact, Email, Service)');
@@ -156,6 +161,7 @@ const SOQWebsite = () => {
     }
   };
 
+  // Delete Consultant
   const handleDeleteConsultant = async () => {
     if (!consultantToDelete) return;
     setOperationLoading(true);
@@ -172,6 +178,7 @@ const SOQWebsite = () => {
     }
   };
 
+  // Toggle region selection for editing
   const toggleEditRegionSelection = (region) => {
     setEditingConsultant(prev => ({
       ...prev,
@@ -190,6 +197,7 @@ const SOQWebsite = () => {
     }));
   };
 
+  // Filters
   const uniqueServices = useMemo(() => {
     const services = new Set();
     consultants.forEach(consultant => services.add(consultant.service));
@@ -239,6 +247,7 @@ const SOQWebsite = () => {
     }
     setFavorites(newFavorites);
 
+    // Show feedback
     const consultant = consultants.find(c => c.id === consultantId);
     if (consultant) {
       const action = newFavorites.has(consultantId) ? 'added to' : 'removed from';
@@ -262,13 +271,15 @@ const SOQWebsite = () => {
     }
   };
 
+  // Export full data to Excel
   const exportData = () => {
+    // Define all region columns
     const regionColumns = [
       'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
       'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
       'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
-      'SA Austin', 'Higher Ed Dallas', 'Higher Ed Fort Worth', 'Higher Ed Houston', 
-      'Higher Ed San Antonio', 'Colorado', 'California', 'Kentucky'
+      'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
+      'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
     ];
 
     const dataToExport = filteredConsultants.map(consultant => {
@@ -281,10 +292,12 @@ const SOQWebsite = () => {
         'Service/ Discipline': consultant.service
       };
 
+      // Add region columns with X marking covered regions
       regionColumns.forEach(region => {
         row[region] = (consultant.regions || []).includes(region) ? 'X' : '';
       });
 
+      // Add summary columns
       row['Region Count'] = (consultant.regions || []).length;
       row['Favorite'] = favorites.has(consultant.id) ? 'Yes' : 'No';
 
@@ -294,10 +307,18 @@ const SOQWebsite = () => {
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(dataToExport);
     
+    // Set column widths
     const colWidths = [
-      { wch: 10 }, { wch: 40 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }
+      { wch: 10 }, // HUB
+      { wch: 40 }, // Consultant Firm
+      { wch: 25 }, // Corporate Point of Contact
+      { wch: 30 }, // CPOC Email
+      { wch: 18 }, // Phone
+      { wch: 20 }  // Service/ Discipline
     ];
+    // Add widths for region columns (smaller)
     regionColumns.forEach(() => colWidths.push({ wch: 8 }));
+    // Add widths for summary columns
     colWidths.push({ wch: 12 }, { wch: 10 });
     
     ws['!cols'] = colWidths;
@@ -307,6 +328,7 @@ const SOQWebsite = () => {
     XLSX.writeFile(wb, filename);
   };
 
+  // Export contacts only (simplified)
   const exportContacts = () => {
     const dataToExport = filteredConsultants.map(consultant => ({
       'HUB': consultant.hub ? 'Yes' : '',
@@ -326,110 +348,63 @@ const SOQWebsite = () => {
     XLSX.writeFile(wb, filename);
   };
 
+  // Handle Excel file selection for import
   const handleFileSelect = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-
-    const validTypes = [
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'application/vnd.ms-excel',
-      'application/x-excel',
-      'application/x-msexcel'
-    ];
-    
-    if (!validTypes.includes(file.type) && !file.name.endsWith('.xlsx') && !file.name.endsWith('.xls')) {
-      alert('Please upload a valid Excel file (.xlsx or .xls)');
-      return;
-    }
 
     setImportFile(file);
     setOperationLoading(true);
 
     try {
-      console.log('Reading file:', file.name, 'Type:', file.type, 'Size:', file.size);
-      
       const data = await file.arrayBuffer();
-      console.log('File read successfully, size:', data.byteLength, 'bytes');
-      
-      const workbook = XLSX.read(data, { type: 'array' });
-      console.log('Workbook loaded, sheets:', workbook.SheetNames);
-      
+      const workbook = XLSX.read(data);
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      console.log('First sheet selected:', workbook.SheetNames[0]);
-      
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, { 
-        defval: '',
-        raw: false
-      });
-      
-      console.log('Data parsed, total rows:', jsonData.length);
+      const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
-      console.log('First row data:', jsonData[0]);
-      console.log('Column names found:', Object.keys(jsonData[0] || {}));
-
+      // Define all possible region columns from the Excel
       const regionColumns = [
         'ESC 1', 'ESC 2', 'ESC 3', 'ESC 4 (H)', 'ESC 5', 'ESC 6', 'ESC 7', 'ESC 8', 
         'ESC 9', 'ESC 10 (D)', 'ESC 11 (FTW)', 'ESC 12 (W)', 'ESC 13 (A)', 'ESC 14', 
         'ESC 15', 'ESC 16', 'ESC 17', 'ESC 18', 'ESC 19', 'ESC 20',
-        'SA Austin', 'Higher Ed Dallas', 'Higher Ed Fort Worth', 'Higher Ed Houston', 
-        'Higher Ed San Antonio', 'Colorado', 'California', 'Kentucky'
+        'SA Austin', 'Austin Higher Ed', 'Dallas Higher Ed', 'Fort Worth Higher Ed', 
+        'Houston Higher Ed', 'San Antonio Higher Ed', 'Colorado', 'California', 'Kentucky'
       ];
 
+      // Process and validate import data
       const processedData = jsonData.map((row, index) => {
-        const hub = row['HUB'] || row['Hub'] || row['hub'] || '';
-        const firm = row['Consultant Firm'] || '';
-        const contact = row['Corporate Point of Contact'] || '';
-        const email = row['CPOC Email'] || '';
-        const phone = row['Phone'] || '';
-        const service = row['Service/ Discipline'] || '';
-        
+        // Extract basic fields
         const consultant = {
-          hub: hub.toString().toLowerCase().trim() === 'yes',
-          firm: firm.toString().trim(),
-          contact: contact.toString().trim(),
-          email: email.toString().trim(),
-          phone: phone.toString().trim(),
-          service: service.toString().trim(),
+          hub: row.HUB || row.Hub || row.hub || '',
+          firm: row['Consultant Firm'] || row.Firm || row.firm || '',
+          contact: row['Corporate Point of Contact'] || row.Contact || row.contact || '',
+          email: row['CPOC Email'] || row.Email || row.email || '',
+          phone: row.Phone || row.phone || '',
+          service: row['Service/ Discipline'] || row.Service || row.service || '',
           regions: [],
           rowNumber: index + 2
         };
 
+        // Check each region column - if it has any value (X, x, checkmark, etc.), include that region
         regionColumns.forEach(region => {
           if (row[region] && row[region].toString().trim() !== '') {
             consultant.regions.push(region);
           }
         });
 
-        if (index === 0) {
-          console.log('First consultant processed:', consultant);
-        }
-
         return consultant;
       });
 
+      // Check for duplicates against existing consultants
       const existingEmails = new Set(consultants.map(c => c.email.toLowerCase()));
       const validData = [];
       const duplicates = [];
-      let invalidCount = 0;
 
-      processedData.forEach((item) => {
-        const hasRequiredFields = 
-          item.firm && item.firm.trim() !== '' &&
-          item.contact && item.contact.trim() !== '' &&
-          item.email && item.email.trim() !== '' &&
-          item.service && item.service.trim() !== '';
-        
-        if (!hasRequiredFields) {
-          invalidCount++;
-          console.log(`Row ${item.rowNumber} skipped - missing required fields:`, {
-            firm: item.firm && item.firm.trim() !== '' ? '✓' : '✗',
-            contact: item.contact && item.contact.trim() !== '' ? '✓' : '✗',
-            email: item.email && item.email.trim() !== '' ? '✓' : '✗',
-            service: item.service && item.service.trim() !== '' ? '✓' : '✗'
-          });
+      processedData.forEach(item => {
+        if (!item.hub || !item.firm || !item.contact || !item.email || !item.service) {
+          // Skip invalid rows - all required fields must be present
           return;
         }
-        
         if (existingEmails.has(item.email.toLowerCase())) {
           duplicates.push(item);
         } else {
@@ -437,19 +412,12 @@ const SOQWebsite = () => {
         }
       });
 
-      console.log('Import summary:', {
-        totalRows: processedData.length,
-        validRows: validData.length,
-        duplicates: duplicates.length,
-        invalidRows: invalidCount
-      });
-
       setImportPreview(validData);
       setImportStats({
         total: processedData.length,
         duplicates: duplicates.length,
         valid: validData.length,
-        invalid: invalidCount
+        skipped: skippedCount
       });
       
       setShowImportModal(true);
@@ -461,6 +429,7 @@ const SOQWebsite = () => {
     }
   };
 
+  // Execute bulk import
   const executeBulkImport = async () => {
     if (importPreview.length === 0) {
       alert('No valid data to import');
@@ -482,10 +451,12 @@ const SOQWebsite = () => {
         }
       }
 
+      // Reload data
       await loadData();
       
       alert(`Import complete!\n✅ Successfully imported: ${successCount}\n❌ Failed: ${errorCount}\n⚠️ Duplicates skipped: ${importStats.duplicates}`);
       
+      // Reset import state
       setShowImportModal(false);
       setImportFile(null);
       setImportPreview([]);
@@ -736,6 +707,7 @@ const SOQWebsite = () => {
           )}
         </div>
 
+        {/* Import Modal */}
         {showImportModal && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -757,6 +729,7 @@ const SOQWebsite = () => {
                   </button>
                 </div>
 
+                {/* Import Statistics */}
                 <div className="grid grid-cols-4 gap-4 mb-6">
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <div className="text-2xl font-bold text-blue-700">{importStats.total}</div>
@@ -776,6 +749,7 @@ const SOQWebsite = () => {
                   </div>
                 </div>
 
+                {/* Preview Table */}
                 {importPreview.length > 0 && (
                   <>
                     <h3 className="text-lg font-semibold mb-3">Preview - First 10 Consultants</h3>
@@ -817,6 +791,7 @@ const SOQWebsite = () => {
                   </>
                 )}
 
+                {/* Warning Messages */}
                 {importStats.invalid > 0 && (
                   <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
                     <div className="flex">
@@ -842,6 +817,7 @@ const SOQWebsite = () => {
                   </div>
                 )}
 
+                {/* Import Instructions */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                   <h4 className="font-semibold text-blue-900 mb-2">Excel Format Requirements:</h4>
                   <ul className="text-sm text-blue-800 space-y-1">
@@ -853,6 +829,7 @@ const SOQWebsite = () => {
                   </ul>
                 </div>
 
+                {/* Action Buttons */}
                 <div className="flex justify-end space-x-3">
                   <button
                     onClick={() => {
@@ -879,8 +856,671 @@ const SOQWebsite = () => {
           </div>
         )}
 
-        {/* Rest of component truncated for length - grid/table views, forms, etc. remain unchanged */}
+        {/* Edit Consultant Modal */}
+        {showEditForm && editingConsultant && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    Edit Consultant: {editingConsultant.firm}
+                  </h2>
+                  <button
+                    onClick={resetEditForm}
+                    className="text-gray-400 hover:text-gray-600"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  handleUpdateConsultant();
+                }} className="space-y-4">
+                  
+                  {/* HUB */}
+                  <div>
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editingConsultant.hub || false}
+                        onChange={(e) => setEditingConsultant(prev => ({ ...prev, hub: e.target.checked }))}
+                        className="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      />
+                      <span className="text-sm font-medium text-gray-700">
+                        HUB Certified
+                      </span>
+                    </label>
+                  </div>
+
+                  {/* Firm Name */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Firm Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={editingConsultant.firm}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, firm: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      placeholder="Enter firm name"
+                      required
+                    />
+                  </div>
+
+                  {/* Contact Person */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Contact Person <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={editingConsultant.contact}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, contact: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      placeholder="Enter contact person name"
+                      required
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      value={editingConsultant.email}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      placeholder="Enter email address"
+                      required
+                    />
+                  </div>
+
+                  {/* Phone Number */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Phone Number <span className="text-gray-500 text-xs">(optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={editingConsultant.phone || ''}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, phone: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      placeholder="Enter phone number (e.g., (555) 123-4567)"
+                    />
+                  </div>
+
+                  {/* Service */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Service/Discipline <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={editingConsultant.service}
+                      onChange={(e) => setEditingConsultant(prev => ({ ...prev, service: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      required
+                    >
+                      <option value="">Select a service</option>
+                      {uniqueServices.map(service => (
+                        <option key={service} value={service}>{service}</option>
+                      ))}
+                      <option value="Other">Other (specify in firm name)</option>
+                    </select>
+                  </div>
+
+                  {/* Regions */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Coverage Regions <span className="text-red-500">*</span>
+                      <span className="text-gray-500 text-xs ml-1">
+                        (Select all regions where this consultant provides services)
+                      </span>
+                    </label>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-3">
+                      {uniqueRegions.map(region => (
+                        <label key={region} className="flex items-center space-x-2 cursor-pointer hover:bg-gray-50 p-1 rounded">
+                          <input
+                            type="checkbox"
+                            checked={editingConsultant.regions.includes(region)}
+                            onChange={() => toggleEditRegionSelection(region)}
+                            className="text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="text-sm text-gray-700">{region}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <div className="mt-2 text-sm text-gray-600">
+                      Selected: {editingConsultant.regions.length} regions
+                    </div>
+                  </div>
+
+                  {/* Form Actions */}
+                  <div className="flex justify-end space-x-3 pt-4 border-t">
+                    <button
+                      type="button"
+                      onClick={resetEditForm}
+                      className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={operationLoading}
+                      className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      {operationLoading ? 'Updating...' : 'Update Consultant'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Delete Confirmation Modal */}
+        {showDeleteConfirm && consultantToDelete && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-xl shadow-2xl max-w-md w-full">
+              <div className="p-6">
+                <div className="flex items-center mb-4">
+                  <AlertCircle className="w-8 h-8 text-red-500 mr-3" />
+                  <h2 className="text-xl font-bold text-gray-900">
+                    Confirm Deletion
+                  </h2>
+                </div>
+                
+                <p className="text-gray-600 mb-6">
+                  Are you sure you want to delete <strong>{consultantToDelete.firm}</strong>? This action cannot be undone.
+                </p>
+                
+                <div className="flex justify-end space-x-3">
+                  <button
+                    onClick={() => {
+                      setShowDeleteConfirm(false);
+                      setConsultantToDelete(null);
+                    }}
+                    className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleDeleteConsultant}
+                    disabled={operationLoading}
+                    className="flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    {operationLoading ? 'Deleting...' : 'Delete'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Add Consultant Modal */}
+        {showAddForm && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    Add New Consultant
+                  </h2>
+                  <button
+                    onClick={() => {
+                      setShowAddForm(false);
+                      resetNewConsultantForm();
+                    }}
+                    className="text-gray-400 hover:text-gray-600"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  handleAddConsultant();
+                }} className="space-y-4">
+                  
+                  {/* HUB */}
+                  <div>
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={newConsultant.hub}
+                        onChange={(e) => setNewConsultant(prev => ({ ...prev, hub: e.target.checked }))}
+                        className="w-4 h-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                      />
+                      <span className="text-sm font-medium text-gray-700">
+                        HUB Certified
+                      </span>
+                    </label>
+                  </div>
+
+                  {/* Firm Name */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Firm Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={newConsultant.firm}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, firm: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      placeholder="Enter firm name"
+                      required
+                    />
+                  </div>
+
+                  {/* Contact Person */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Contact Person <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={newConsultant.contact}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, contact: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      placeholder="Enter contact person name"
+                      required
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      value={newConsultant.email}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      placeholder="Enter email address"
+                      required
+                    />
+                  </div>
+
+                  {/* Phone Number */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Phone Number <span className="text-gray-500 text-xs">(optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={newConsultant.phone}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, phone: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      placeholder="Enter phone number (e.g., (555) 123-4567)"
+                    />
+                  </div>
+
+                  {/* Service */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Service/Discipline <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={newConsultant.service}
+                      onChange={(e) => setNewConsultant(prev => ({ ...prev, service: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      required
+                    >
+                      <option value="">Select a service</option>
+                      {uniqueServices.map(service => (
+                        <option key={service} value={service}>{service}</option>
+                      ))}
+                      <option value="Other">Other (specify in firm name)</option>
+                    </select>
+                  </div>
+
+                  {/* Regions */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Coverage Regions <span className="text-red-500">*</span>
+                      <span className="text-gray-500 text-xs ml-1">
+                        (Select all regions where this consultant provides services)
+                      </span>
+                    </label>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-3">
+                      {uniqueRegions.map(region => (
+                        <label key={region} className="flex items-center space-x-2 cursor-pointer hover:bg-gray-50 p-1 rounded">
+                          <input
+                            type="checkbox"
+                            checked={newConsultant.regions.includes(region)}
+                            onChange={() => toggleRegionSelection(region)}
+                            className="text-purple-600 focus:ring-purple-500"
+                          />
+                          <span className="text-sm text-gray-700">{region}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <div className="mt-2 text-sm text-gray-600">
+                      Selected: {newConsultant.regions.length} regions
+                    </div>
+                  </div>
+
+                  {/* Form Actions */}
+                  <div className="flex justify-end space-x-3 pt-4 border-t">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAddForm(false);
+                        resetNewConsultantForm();
+                      }}
+                      className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={operationLoading}
+                      className="flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      {operationLoading ? 'Adding...' : 'Add Consultant'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'grid' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {paginatedConsultants.map((consultant) => (
+              <div key={consultant.id} className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border relative group ${
+                favorites.has(consultant.id) ? 'border-red-200 bg-red-50' : 'border-gray-100'
+              }`}>
+                <div className="absolute top-4 right-4 flex space-x-1">
+                  <button
+                    onClick={() => startEditConsultant(consultant)}
+                    className="p-2 rounded-full text-gray-300 group-hover:text-blue-500 hover:bg-blue-100 transition-all duration-200"
+                    title="Edit consultant"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => {
+                      setConsultantToDelete(consultant);
+                      setShowDeleteConfirm(true);
+                    }}
+                    className="p-2 rounded-full text-gray-300 group-hover:text-red-500 hover:bg-red-100 transition-all duration-200"
+                    title="Delete consultant"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => toggleFavorite(consultant.id)}
+                    className={`p-2 rounded-full transition-all duration-200 ${
+                      favorites.has(consultant.id) 
+                        ? 'text-red-500 bg-red-100 hover:bg-red-200 scale-110' 
+                        : 'text-gray-300 group-hover:text-gray-500 hover:bg-gray-100'
+                    }`}
+                    title={favorites.has(consultant.id) ? 'Remove from favorites' : 'Add to favorites'}
+                  >
+                    <Heart className={`w-5 h-5 ${favorites.has(consultant.id) ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
+
+                <div className="mb-4">
+                  <div className="flex items-center mb-2">
+                    <h3 className="text-lg font-semibold text-gray-900 pr-24">{consultant.firm}</h3>
+                  </div>
+                  {consultant.hub && (
+                    <div className="mb-2">
+                      <span className="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">
+                        HUB Certified
+                      </span>
+                    </div>
+                  )}
+                  <div className="space-y-2">
+                    <div className="flex items-center text-gray-600">
+                      <Users className="w-4 h-4 mr-2 flex-shrink-0" />
+                      <span className="text-sm">{consultant.contact}</span>
+                    </div>
+                    <div className="flex items-center text-gray-600">
+                      <Mail className="w-4 h-4 mr-2 flex-shrink-0" />
+                      <a href={`mailto:${consultant.email}`} className="text-sm text-blue-600 hover:underline truncate">
+                        {consultant.email}
+                      </a>
+                    </div>
+                    {consultant.phone && (
+                      <div className="flex items-center text-gray-600">
+                        <Phone className="w-4 h-4 mr-2 flex-shrink-0" />
+                        <a href={`tel:${consultant.phone}`} className="text-sm text-blue-600 hover:underline">
+                          {consultant.phone}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="mb-4">
+                  <span className="inline-block bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">
+                    {consultant.service}
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-medium text-gray-700 mb-2">Coverage Areas ({(consultant.regions || []).length}):</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {(consultant.regions || []).slice(0, 4).map((region, idx) => (
+                      <span key={idx} className="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded border">
+                        {region}
+                      </span>
+                    ))}
+                    {(consultant.regions || []).length > 4 && (
+                      <span className="inline-block bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded font-medium">
+                        +{(consultant.regions || []).length - 4} more
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">HUB</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Firm</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Regions</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {paginatedConsultants.map((consultant) => (
+                    <tr key={consultant.id} className={`hover:bg-gray-50 ${favorites.has(consultant.id) ? 'bg-red-50' : ''}`}>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex space-x-2">
+                          <button
+                            onClick={() => startEditConsultant(consultant)}
+                            className="p-1 rounded-full text-gray-400 hover:text-blue-500 hover:bg-blue-100 transition-colors"
+                            title="Edit consultant"
+                          >
+                            <Edit className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => {
+                              setConsultantToDelete(consultant);
+                              setShowDeleteConfirm(true);
+                            }}
+                            className="p-1 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-100 transition-colors"
+                            title="Delete consultant"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => toggleFavorite(consultant.id)}
+                            className={`p-1 rounded-full transition-colors ${
+                              favorites.has(consultant.id) 
+                                ? 'text-red-500 hover:bg-red-100' 
+                                : 'text-gray-300 hover:text-gray-500 hover:bg-gray-100'
+                            }`}
+                            title={favorites.has(consultant.id) ? 'Remove from favorites' : 'Add to favorites'}
+                          >
+                            <Heart className={`w-4 h-4 ${favorites.has(consultant.id) ? 'fill-current' : ''}`} />
+                          </button>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        {consultant.hub ? (
+                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                            HUB
+                          </span>
+                        ) : (
+                          <span className="text-sm text-gray-400">-</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm font-medium text-gray-900">{consultant.firm}</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm text-gray-900">{consultant.contact}</div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                          {consultant.service}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        {consultant.phone ? (
+                          <a href={`tel:${consultant.phone}`} className="text-sm text-blue-600 hover:underline">
+                            {consultant.phone}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-gray-400">No phone</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <a href={`mailto:${consultant.email}`} className="text-sm text-blue-600 hover:underline">
+                          {consultant.email}
+                        </a>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm text-gray-900">{(consultant.regions || []).length} regions</div>
+                        <div className="text-xs text-gray-500">{(consultant.regions || []).slice(0, 3).join(', ')}{(consultant.regions || []).length > 3 && '...'}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="mt-8 flex justify-center">
+            <div className="flex space-x-2">
+              <button
+                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+                className="px-3 py-2 rounded-lg text-sm font-medium bg-white text-gray-700 hover:bg-gray-50 border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                const page = Math.max(1, Math.min(totalPages - 4, currentPage - 2)) + i;
+                return (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`px-3 py-2 rounded-lg text-sm font-medium ${
+                      page === currentPage
+                        ? 'bg-blue-600 text-white shadow-md'
+                        : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+              
+              <button
+                onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                disabled={currentPage === totalPages}
+                className="px-3 py-2 rounded-lg text-sm font-medium bg-white text-gray-700 hover:bg-gray-50 border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
+
+        {filteredConsultants.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-xl shadow-lg">
+            <div className="text-gray-500 mb-6">
+              {showFavoritesOnly ? (
+                <>
+                  <Heart className="w-16 h-16 mx-auto mb-4 opacity-50 text-red-400" />
+                  <p className="text-xl font-medium">No favorites found</p>
+                  <p className="text-gray-400">Click the heart icon on consultants to add them to favorites</p>
+                </>
+              ) : (
+                <>
+                  <FileText className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                  <p className="text-xl font-medium">No consultants found</p>
+                  <p className="text-gray-400">Try adjusting your search terms or filters</p>
+                </>
+              )}
+            </div>
+            <button
+              onClick={clearFilters}
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md"
+            >
+              Clear All Filters
+            </button>
+          </div>
+        )}
       </div>
+
+      <footer className="bg-gray-900 text-white mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="text-lg font-semibold mb-4">HUCKABEE Partnership Program</h3>
+              <p className="text-gray-300 text-sm">
+                Connecting educational institutions with qualified consultants across Texas and beyond.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="#" className="hover:text-white">Program Information</a></li>
+                <li><a href="#" className="hover:text-white">Become a Partner</a></li>
+                <li><a href="#" className="hover:text-white">Contact Us</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Statistics</h3>
+              <div className="text-sm text-gray-300 space-y-1">
+                <p>{consultants.length} Partner Firms</p>
+                <p>{uniqueServices.length} Service Categories</p>
+                <p>{uniqueRegions.length} Coverage Areas</p>
+                {favorites.size > 0 && <p>{favorites.size} Favorites Saved</p>}
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+            <p>© 2025 HUCKABEE Consultant Partnership Program. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
