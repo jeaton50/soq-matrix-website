@@ -422,7 +422,8 @@ const SOQWebsite = () => {
       
       setShowImportModal(true);
     } catch (error) {
-      alert('Error reading Excel file. Please ensure it has the correct format with columns: Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline, and region columns (ESC 1, ESC 2, etc.)');
+      console.error('Excel import error:', error);
+      alert(`Error reading Excel file: ${error.message}\n\nDetails: ${error.toString()}\n\nPlease ensure the file is a valid .xlsx or .xls file.`);
     } finally {
       setOperationLoading(false);
     }
