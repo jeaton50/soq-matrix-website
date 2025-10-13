@@ -48,7 +48,7 @@ const SOQWebsite = () => {
   const [showImportModal, setShowImportModal] = useState(false);
   const [importFile, setImportFile] = useState(null);
   const [importPreview, setImportPreview] = useState([]);
-  const [importStats, setImportStats] = useState({ total: 0, duplicates: 0, valid: 0 });
+  const [importStats, setImportStats] = useState({ total: 0, duplicates: 0, valid: 0, skipped: 0 });
 
   const itemsPerPage = 20;
 
@@ -416,7 +416,8 @@ const SOQWebsite = () => {
       setImportStats({
         total: processedData.length,
         duplicates: duplicates.length,
-        valid: validData.length
+        valid: validData.length,
+        skipped: skippedCount
       });
       
       setShowImportModal(true);
@@ -458,7 +459,7 @@ const SOQWebsite = () => {
       setShowImportModal(false);
       setImportFile(null);
       setImportPreview([]);
-      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+      setImportStats({ total: 0, duplicates: 0, valid: 0, skipped: 0 });
     } catch (error) {
       alert('Import failed. Please try again.');
     } finally {
@@ -719,7 +720,7 @@ const SOQWebsite = () => {
                       setShowImportModal(false);
                       setImportFile(null);
                       setImportPreview([]);
-                      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+                      setImportStats({ total: 0, duplicates: 0, valid: 0, skipped: 0 });
                     }}
                     className="text-gray-400 hover:text-gray-600"
                   >
@@ -728,7 +729,7 @@ const SOQWebsite = () => {
                 </div>
 
                 {/* Import Statistics */}
-                <div className="grid grid-cols-3 gap-4 mb-6">
+                <div className="grid grid-cols-4 gap-4 mb-6">
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <div className="text-2xl font-bold text-blue-700">{importStats.total}</div>
                     <div className="text-sm text-blue-600">Total Rows</div>
@@ -740,6 +741,10 @@ const SOQWebsite = () => {
                   <div className="bg-yellow-50 p-4 rounded-lg">
                     <div className="text-2xl font-bold text-yellow-700">{importStats.duplicates}</div>
                     <div className="text-sm text-yellow-600">Duplicates (Skipped)</div>
+                  </div>
+                  <div className="bg-red-50 p-4 rounded-lg">
+                    <div className="text-2xl font-bold text-red-700">{importStats.skipped}</div>
+                    <div className="text-sm text-red-600">Invalid Rows</div>
                   </div>
                 </div>
 
@@ -786,6 +791,19 @@ const SOQWebsite = () => {
                 )}
 
                 {/* Warning Messages */}
+                {importStats.skipped > 0 && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                    <div className="flex">
+                      <AlertCircle className="w-5 h-5 text-red-600 mr-2 flex-shrink-0" />
+                      <div className="text-sm text-red-800">
+                        <strong>{importStats.skipped} row(s) skipped</strong> due to missing required fields. 
+                        Check the browser console (F12) for details about which fields are missing.
+                        Required fields: Consultant Firm, Corporate Point of Contact, CPOC Email, Service/ Discipline
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
                 {importStats.duplicates > 0 && (
                   <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
                     <div className="flex">
@@ -817,7 +835,7 @@ const SOQWebsite = () => {
                       setShowImportModal(false);
                       setImportFile(null);
                       setImportPreview([]);
-                      setImportStats({ total: 0, duplicates: 0, valid: 0 });
+                      setImportStats({ total: 0, duplicates: 0, valid: 0, skipped: 0 });
                     }}
                     className="px-6 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
                   >
