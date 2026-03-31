@@ -14,6 +14,7 @@ export const getConsultants = async () => {
     // Transform data to match your existing format
     return data.map(consultant => ({
       id: consultant.id,
+      hub: consultant.hub || false,
       firm: consultant.firm,
       contact: consultant.contact,
       email: consultant.email,
@@ -52,6 +53,7 @@ export const addConsultant = async (consultant) => {
     const newConsultant = data[0]
     return {
       id: newConsultant.id,
+      hub: newConsultant.hub || false,
       firm: newConsultant.firm,
       contact: newConsultant.contact,
       email: newConsultant.email,
@@ -89,6 +91,7 @@ export const updateConsultant = async (id, consultant) => {
     const updatedConsultant = data[0]
     return {
       id: updatedConsultant.id,
+      hub: updatedConsultant.hub || false,
       firm: updatedConsultant.firm,
       contact: updatedConsultant.contact,
       email: updatedConsultant.email,
